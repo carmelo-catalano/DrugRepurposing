@@ -21,7 +21,7 @@ DichotomicRNADataMapper <- R6Class(
       # 653635	    817			480			513			497			1055
       # 102466751	30			18			14			20			24
       # 107985730	1			0			0			0			2
-      # sample_01_map = 001100X01 => 0 = test sample, 1 = control sample, X = excluded sample
+      # sample_01_map = 001100X01 => 0 = control sample, 1 = test sample, X = excluded sample
       sample_vector_map <- strsplit(sample_01_map, split = "")[[1]]
       sample_positions <- which(sample_vector_map != "X")
       sample_vector_map <- subset(sample_vector_map, sample_vector_map != "X")
