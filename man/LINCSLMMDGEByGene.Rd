@@ -7,10 +7,14 @@ gene expression (\link{DGE}) under different conditions using a Linear Mixed Mod
 The metadata contain information about the RNA experiment (conditions). See example below.
 \cr
 It combines a derived class from \code{LMMAbstract} for LMM computation and a derived
-class from \code{LMMToDataFrameMapperAbstract} to map the results into a \code{data frame}.
+class from \code{LINCSLMMToDataFrameMapperAbstract} to map the results into a \code{data frame}.
 \cr
 This class serves as the core component for the following classes:
 \code{\link{LINCSGCTXLMMDrugDGELmer}}, \code{\link{LINCSRDSLMMDrugDGELmer}}, and \code{\link{LINCSRDSLMMDrugDGEJulia}}.
+}
+\usage{
+lincsLMMDGEByGene <- LINCSLMMDGEByGene$new(lmm, lmmToDataFrameMapper)
+lincsLMMDGEByGene$compute(rna_data_metadata, gene_id, fixed_effect_new_column_name, LINCS_drug_rename_column_name)
 }
 \arguments{
   \item{rna_data_metadata}{
@@ -23,7 +27,7 @@ This class serves as the core component for the following classes:
     }
   }
   \item{gene_id}{
-    Gene id. If specified, it is added to the output table. The column is populated with the same value \code{"gene_id"}.
+    Gene id. If specified, it is added to the output table. The column is populated with the value of \code{gene_id}.
     \cr
     It is not used for the computation.
     \itemize{
@@ -45,33 +49,43 @@ This class serves as the core component for the following classes:
       \item Default value: \code{"drug"}.
     }
   }
+  \item{LINCS_drug_rename_column_name}{
+    In the LMM output, the drug names are prefixed by the name of the fixed effect, "pert_iname".
+    This prefix is removed. Set this argument to \code{NA} to keep the prefix, or change it if the fixed effect has a different name.
+    \itemize{
+      \item Type: \code{character}.
+      \item Default value: \code{"pert_iname"}.
+    }
+  }
   \item{lmm (constructor argument)}{
-    Instance of a class for LMM computation. Two implementations are available: \code{LMMJulia}, and \code{LMMLmer}.
+    Instance of a class for LMM computation. Two implementations are available: \code{LMMJulia} and \code{LMMLmer}.
     \cr
     This class instance must be compatible with the constructor argument \code{lmmToDataFrameMapper}.
-    If \code{lmm = LMMJulia}, then \code{lincsLMMToDataFrameMapper = LINCSLMMJuliaToDataFrameMapper}.
-    If \code{lmm = LMMLmer}, then \code{lincsLMMToDataFrameMapper = LINCSLMMLmerToDataFrameMapper}.
+    If \code{lmm = LMMJulia}, then \code{lmmToDataFrameMapper = LINCSLMMJuliaToDataFrameMapper}.
+    If \code{lmm = LMMLmer}, then \code{lmmToDataFrameMapper = LINCSLMMLmerToDataFrameMapper}.
     \itemize{
       \item Type: Derived class of \code{LMMAbstract}.
     }
   }
-  \item{lincsLMMToDataFrameMapper (constructor argument)}{
-    Instance class for mapping the output of the LMM computation into a \code{data frame}.
+  \item{lmmToDataFrameMapper (constructor argument)}{
+    Instance of a class for mapping the output of the LMM computation into a \code{data frame}.
     This class instance must be compatible with \code{lmm}.
     \itemize{
-      \item Type: \code{Derived class of LINCSLMMToDataFrameMapperAbstract}.
+      \item Type: Derived class of \code{LINCSLMMToDataFrameMapperAbstract}.
     }
   }
 }
 \value{
-Data frame. Columns: \code{sample_type}, \code{gene_id} (optional), \code{DE_log2_FC}, \code{std.error}, \code{t.value}, \code{p.value}, \code{adj.p.value}.
-\code{lmer} does not return the parameter \code{p-value}, so if \code{lmm = LmerLMM}, the output does not contain the columns \code{p.value} and \code{adj.p.value}.
+Data frame. Columns: the column named by \code{fixed_effect_new_column_name} (e.g., \code{drug}), \code{gene_id} (optional), \code{DE_log2_FC}, \code{std.error}, \code{t.value}, \code{p.value}, \code{adj.p.value}.
+\code{lmer} does not return the parameter \code{p-value}, so if \code{lmm = LMMLmer}, the output does not contain the columns \code{p.value} and \code{adj.p.value}.
 }
 \examples{
 rna_data_metadata <- data.frame(
   inst_id = c("AML001", "AML002", "AML003", "AML004", "AML005", "AML006", "AML007", "AML008"),
   rna_plate = c("XA34", "XA34", "XA34", "XA34", "XA35", "XA35", "XA35", "XA35"),
-  pert_iname = c("DMSO", "AM-251", "AM-251", "AM-404", "AM-404", "AM-580", "DMSO", "AM-580"),
+  # the first level of the factor must be the control vehicle (DMSO)
+  pert_iname = factor(c("DMSO", "AM-251", "AM-251", "AM-404", "AM-404", "AM-580", "DMSO", "AM-580"),
+                      levels = c("DMSO", "AM-251", "AM-404", "AM-580")),
   cell_id = c("CD33", "CD33", "CD33", "CD35", "CD35", "CD34", "CD34", "CD34"),
   gene_expression = c(8.308500, 8.333750, 7.146400, 7.538700, 8.561700, 7.506200, 8.372150, 9.003900)
 )
@@ -88,16 +102,17 @@ rna_data_metadata <- data.frame(
 # AML008          XA35        AM-580       CD34      9.003900
 
 gene_id <- 780
-sample_name_column_name <- "drug"
+fixed_effect_new_column_name <- "drug"
+JuliaSetuper$new()$setup()
 lmm <- LINCSLMMJulia$new() # LINCSLMMJulia uses the formula: gene_expression ~ pert_iname + (1 | cell_id) + (1 | rna_plate)
-lmmToDataFrameMapper <- JuliaLMMToDataFrameMapper$new()
+lmmToDataFrameMapper <- LINCSLMMJuliaToDataFrameMapper$new()
 lincsLMMDGEByGene <- LINCSLMMDGEByGene$new(lmm, lmmToDataFrameMapper)
-result <- lincsLMMDGEByGene$compute(rna_data_metadata, gene_id, sample_name_column_name)
+result <- lincsLMMDGEByGene$compute(rna_data_metadata, gene_id, fixed_effect_new_column_name)
 print(result)
 # Output example:
-# drug            gene_id   DE_log2_FC   std.error   t.value   p.value   adj.p.value
-# -----------------------------------------------------------------------------------
-# AM-251          DDR1      -0.047038    0.073635    -0.639    0.523     0.653
-# AM-404          DDR1      -0.199576    0.071673    -2.785    0.00536   0.0268
-# AM-580          DDR1       0.051221    0.055126     0.929    0.353     0.588
+# drug     gene_id   DE_log2_FC   std.error   t.value      p.value     adj.p.value
+# --------------------------------------------------------------------------------
+# AM-251   780       -0.600250    0.7667697   -0.7828296   0.4337272   0.9114472
+# AM-404   780       -0.290125    0.7667697   -0.3783731   0.7051535   0.9114472
+# AM-580   780       -0.085275    0.7667697   -0.1112133   0.9114472   0.9114472
 }

@@ -1,5 +1,5 @@
-\name{LMMDGEDreamWithEBays}
-\alias{LMMDGEDreamWithEBays}
+\name{LMMDGEDreamWithEBayes}
+\alias{LMMDGEDreamWithEBayes}
 \title{Computes differential gene expression analysis using the Linear Mixed Model (LMM) and dream function}
 \description{
 Derived class of \code{LMMDGEAbstract}.
@@ -8,14 +8,14 @@ Computes differential gene expression analysis using the Linear Mixed Model (LMM
 \cr
 The LMM computation is performed using the \code{dream} function (library \code{variancePartition}).
 \cr
-After the \code{dream} computation is completed "Empirical Bayes Statistics for Differential Expression"
+After the \code{dream} computation is completed, "Empirical Bayes Statistics for Differential Expression"
 are applied (\code{variancePartition::eBayes}).
 \cr
 The input consists of two groups of RNA data analysis from tissues under different conditions: control/altered state.
 For example, a disease-affected group and a control group.
 \cr
 Unlike the dichotomous case, where groups are divided only into "control/altered state", additional conditions exist under which the experiments were conducted. For instance, multiple RNA plates were used, or tissues originated from different parts of the body.
-RNA data must follow "normal distribution", which is typical for RNA microarray analysis.
+RNA data must follow the "normal distribution", which is typical for RNA microarray analysis.
 \cr
 For RNA data following a "negative binomial distribution", refer to \code{\link{LMMVoomDGEDream}}, \code{\link{LMMVoomDGEJulia}}, or \code{\link{LMMVoomDGELmer}}.
 }
@@ -24,7 +24,7 @@ lmmDGEDream <- LMMDGEDream$new()
 lmmDGEDream$compute(rna_data, rna_metadata, formula, filter_by_protein_coding)
 }
 \arguments{
-  Same as in \code{LMMDGEAbstract}
+  Same as in \code{LMMDGEAbstract}.
 }
 \value{
 Data frame. Columns: \code{DE_log2_FC}, \code{std.error}, \code{t.value}, \code{p.value}, \code{adj.p.value}.
@@ -86,8 +86,8 @@ rna_metadata <- data.frame(
 
 formula <- ~ tissue_status + (1 | tissue)
 filter_by_protein_coding <- FALSE
-lmmDGEDreamWithEBays <- LMMDGEDreamWithEBays$new()
-lmmDGEDreamWithEBays$compute(rna_data, rna_metadata, formula, filter_by_protein_coding)
+lmmDGEDreamWithEBayes <- LMMDGEDreamWithEBayes$new()
+lmmDGEDreamWithEBayes$compute(rna_data, rna_metadata, formula, filter_by_protein_coding)
 
 # output
 # gene_id   DE_log2_FC   std.error   t.value      p.value       adj.p.value

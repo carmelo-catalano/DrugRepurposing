@@ -1,16 +1,16 @@
 \name{DichotomicDrugRepurpose}
 \alias{DichotomicDrugRepurpose}
-\title{Computes the connectivity score between a disease and a list of drug}
+\title{Computes the connectivity score between a disease and a list of drugs}
 \description{
-Given a disease RNA data analysis and a list of drug signatures (see \link{Gene-expression-signature}), \code{DichotomicDrugRepurposeCore} computes the connectivity score between the disease and the drugs.
+Given a disease RNA data analysis and a list of drug signatures (see \link{Gene-expression-signature}), \code{DichotomicDrugRepurpose} computes the connectivity score between the disease and the drugs.
 \cr
 This class composes the classes \code{DichotomicDGE} and \code{BinChenDiseaseDGEDrugListConnectivityScore}
-through \code{DichotomicDrugRepurposeCore} class.
+through the \code{DichotomicDrugRepurposeCore} class.
 \cr
 Disease RNA data must be expressed as log-ratios or log-expression values.
 \cr
-Disease RNA data must be on the "normal distribution", usually data from microarray like analysis.
-For Disease RNA data on negative binomial distribution like Illumina RNA-Seq see \code{DichotomicVoomDrugRepurpose}.
+Disease RNA data must follow the "normal distribution", usually data from microarray-like analysis.
+For RNA data following a negative binomial distribution, like Illumina RNA-Seq, see \code{DichotomicVoomDrugRepurpose}.
 }
 \usage{
 dichotomicDrugRepurpose <- DichotomicDrugRepurpose$new()
@@ -104,10 +104,10 @@ result <- dichotomicDrugRepurpose$compute(
   \item{signature_mapper_parameter}{
     Parameter used by the class specified in the constructor argument \code{dgeToSignatureMapper}.
     \cr
-    The mapper may use this parameter during the mapping process. If not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
+    The mapper may use this parameter during the mapping process. If \code{dgeToSignatureMapper} is not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
     in this case, \code{signature_mapper_parameter} corresponds to \code{n_most_significant_genes}.
     \itemize{
-      \item Default value: \code{MostSignificantGenesSignatureMapper}.
+      \item Default value: \code{NA} (the value set in the mapper constructor is used).
     }
   }
   \item{geneFilter (constructor argument)}{
@@ -137,7 +137,7 @@ result <- dichotomicDrugRepurpose$compute(
   }
 }
 \value{
-Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{disease},\code{disease_signature_type} \code{drug_perturbation_time}.
+Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{p.value}, \code{adj.p.value}, \code{disease} (optional), \code{disease_signature_type}, \code{drug_perturbation_time} (optional).
 }
 \examples{
 rna_data <- matrix(
@@ -150,7 +150,7 @@ rna_data <- matrix(
   nrow = 8,
   ncol = 4,
   dimnames = list(
-    c(1, 2, 3, 9, 10, 11, 12, 13),
+    c(780, 7849, 2049, 2101, 8717, 10594, 826, 11224),
     c("GSM1", "GSM2", "GSM3", "GSM4")
   )
 )
@@ -158,22 +158,22 @@ rna_data <- matrix(
 # rna_data =
 # GeneID   GSM1        GSM2        GSM3        GSM4
 # -----------------------------------------------------
-# 1        6.930737    6.554589    6.643856    5.954196
-# 2        6.643856    6.741467    5.392317    6.672425
-# 3        5.247928    7.721099    7.348728    6.614710
-# 9        7.169925    6.247928    7.491853    5.169925
-# 10       7.303781    7.139551    6.044394    6.988685
-# 11       6.375039    6.569856    5.700440    7.357552
-# 12       6.108524    5.554589    6.169925    6.954196
-# 13       7.055282    6.392317    5.247928    6.285402
+# 780      6.930737    6.554589    6.643856    5.954196
+# 7849     6.643856    6.741467    5.392317    6.672425
+# 2049     5.247928    7.721099    7.348728    6.614710
+# 2101     7.169925    6.247928    7.491853    5.169925
+# 8717     7.303781    7.139551    6.044394    6.988685
+# 10594    6.375039    6.569856    5.700440    7.357552
+# 826      6.108524    5.554589    6.169925    6.954196
+# 11224    7.055282    6.392317    5.247928    6.285402
 
 
 sample_01_map <- "1X01"
 
 # How the map is applied:
-#           1      X      0      1
-# GeneID   GSM1   GSM2   GSM3   GSM4
-# 1        262    116    111    162
+#          1          X          0          1
+# GeneID   GSM1       GSM2       GSM3       GSM4
+# 780      6.930737   6.554589   6.643856   5.954196
 # ...
 #
 #
@@ -190,7 +190,7 @@ disease_name <- "IPF"
 drug_perturbation_time <- "6h"
 filter_by_protein_coding <- FALSE
 parallel_computation <- TRUE
-signature_mapper_parameter <- 150
+signature_mapper_parameter <- 8
 
 dichotomicDrugRepurpose <- DichotomicDrugRepurpose$new()
 result <- dichotomicDrugRepurpose$compute(
@@ -199,13 +199,13 @@ result <- dichotomicDrugRepurpose$compute(
   signature_mapper_parameter
 )
 
-# output:
+# output (p.value and adj.p.value columns not shown):
 # drug        connectivity_score   disease   disease_signature_type       drug_perturbation_time
 # ----------------------------------------------------------------------------------------------
-# A-23187     0.0006964073         IPF       100 MostSignificantGenes     6h
-# A-443644   -0.0753171062         IPF       100 MostSignificantGenes     6h
-# AG-490      0.0047974725         IPF       100 MostSignificantGenes     6h
-# AG-494      0.3687839200         IPF       100 MostSignificantGenes     6h
-# AG-957     -0.2329153916         IPF       100 MostSignificantGenes     6h
-# AM-404      0.4272237341         IPF       100 MostSignificantGenes     6h
+# A-23187     0.0006964073         IPF       8 MostSignificantGenes       6h
+# A-443644   -0.0753171062         IPF       8 MostSignificantGenes       6h
+# AG-490      0.0047974725         IPF       8 MostSignificantGenes       6h
+# AG-494      0.3687839200         IPF       8 MostSignificantGenes       6h
+# AG-957     -0.2329153916         IPF       8 MostSignificantGenes       6h
+# AM-404      0.4272237341         IPF       8 MostSignificantGenes       6h
 }

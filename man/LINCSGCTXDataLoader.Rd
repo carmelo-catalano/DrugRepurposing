@@ -4,8 +4,6 @@
 \description{
 Loads RNA gene expression for a specified gene from the \link{LINCS} GCTX archive GSE92742_Broad_LINCS_Level3_INF_mlr12k_n1319138x12328.gctx.
 \cr
-The output is equal to the input metadata plus a column containing the gene expression.
-See exemple below.
 \cr
 Loads RNA gene expression for a specified gene from the \link{LINCS} GCTX archive GSE92742_Broad_LINCS_Level3_INF_mlr12k_n1319138x12328.gctx.
 \cr

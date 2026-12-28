@@ -10,9 +10,9 @@ Linear Mixed Model, and then computes the connectivity score between the disease
 \cr
 This class creates an instance of \code{LMMDrugRepurposeCore} and uses it for the computation.
 \cr
-RNA data must follow the "normal distribution", usually data from microarray like analysis.
+RNA data must follow the "normal distribution", usually data from microarray-like analysis.
 \cr
-For RNA data on negative binomial distribution like Illumina RNA-Seq see  \code{LMMVoomDrugRepurpose}.
+For RNA data following a negative binomial distribution, like Illumina RNA-Seq, see \code{LMMVoomDrugRepurpose}.
 }
 \usage{
 lmmDGE <- LMMDGEJulia$new()
@@ -36,10 +36,9 @@ lmmDrugRepurpose$compute(
   }
   \item{rna_metadata}{
     RNA metadata table associated with the RNA data table.\cr
-    The metadata contains the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
+    The metadata contain the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
     For each RNA sample column in the RNA data table, there must be a corresponding row in the \code{rna_metadata} table.\cr
-    One column of \code{rna_metadata} must be named \code{"sample_id"} and must contain the sample IDs of the RNA experiments.
-    This column is used to filter \code{rna_data}: \code{rna_data <- rna_data[, rna_metadata$sample_id]}.\cr
+    The rows of \code{rna_metadata} must be in the same order as the columns of \code{rna_data}.\cr
     The status column must be a factor, and the first level of the factor must correspond to the \code{"control"} state.\cr
     \itemize{
       \item Type: \code{data.frame}.
@@ -117,17 +116,17 @@ lmmDrugRepurpose$compute(
   \item{signature_mapper_parameter}{
     Parameter used by the class specified in the constructor argument \code{dgeToSignatureMapper}.
     \cr
-    The mapper may use this parameter during the mapping process. If not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
+    The mapper may use this parameter during the mapping process. If \code{dgeToSignatureMapper} is not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
     in this case, \code{signature_mapper_parameter} corresponds to \code{n_most_significant_genes}.
     \itemize{
-      \item Default value: \code{MostSignificantGenesSignatureMapper}.
+      \item Default value: \code{NA} (the value set in the mapper constructor is used).
     }
   }
   \item{lmmDGE (constructor argument)}{
     Class instance for computing differential gene expression analysis using the Linear Mixed Model (LMM).
     \itemize{
-      \item Type: \code{Derived class of LMMDGEAbstract}.
-      \item Default value: \code{LMMDGEDream}.
+      \item Type: Derived class of \code{LMMDGEAbstract}.
+      \item Default value: an instance of \code{LMMDGEDream}.
     }
   }
   \item{drugSignatureLoader (constructor argument)}{
@@ -150,7 +149,7 @@ lmmDrugRepurpose$compute(
   }
 }
 \value{
-\code{Data frame}. Columns: \code{drug}, \code{connectivity_score}, \code{p.value}, \code{adj.p.value}, \code{disease}, \code{disease_signature_type}, \code{drug_perturbation_time}. The field \code{drug_perturbation_time} is optional.
+Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{p.value}, \code{adj.p.value}, \code{disease} (optional), \code{disease_signature_type}, \code{drug_perturbation_time} (optional).
 }
 \examples{
 rna_data <- matrix(
@@ -207,13 +206,13 @@ rna_metadata <- data.frame(
 
 formula <- ~tissue_status + (1 | tissue)
 
-drugs <- data.frame(
+drug_signatures <- data.frame(
   name = c("A-23187", "A-443644", "AG-490", "AG-494"),
-  filename = c("A-23187", "A-443644", "AG-490", "AG-494")
+  signature_reference = c("A-23187", "A-443644", "AG-490", "AG-494")
 )
 
-# drugs =
-# name         filename
+# drug_signatures =
+# name         signature_reference
 # ---------------------
 # A-23187      A-23187
 # A-443644     A-443644
@@ -231,7 +230,7 @@ signature_mapper_parameter <- 6
 lmmDGE <- LMMDGEJulia$new()
 lmmDrugRepurpose <- LMMDrugRepurpose$new(lmmDGE)
 lmmDrugRepurpose$compute(
-  rna_data, rna_metadata, formula, drugs, drugs_genes,
+  rna_data, rna_metadata, formula, drug_signatures, drugs_genes,
   random_distribution_size, disease_name, drug_perturbation_time,
   parallel_computation, filter_by_protein_coding, signature_mapper_parameter
 )

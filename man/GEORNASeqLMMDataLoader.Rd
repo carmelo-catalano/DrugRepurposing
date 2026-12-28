@@ -2,8 +2,8 @@
 \alias{GEORNASeqLMMDataLoader}
 \title{Load RNA-Seq data from files sourced from NCBI}
 \description{
-Load RNA-Seq metadata from csv file.
-These metadata must be suitable for Linear Mixed Model (LMM) analysis.
+Load RNA-Seq data from a TSV file sourced from NCBI, keeping only the samples listed in the metadata.
+These data must be suitable for Linear Mixed Model (LMM) analysis.
 }
 \usage{
 geoRNASeqLMMDataLoader <- GEORNASeqLMMDataLoader$new()
@@ -27,7 +27,7 @@ geoRNASeqLMMDataLoader$load(rna_seq_data_filename, rna_seq_metadata)
   }
   \item{rna_seq_metadata}{
     RNA-Seq metadata table associated with the RNA-Seq data table.\cr
-    The metadata contains the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
+    The metadata contain the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
     For each RNA-Seq sample column in the RNA-Seq data table, there must be a corresponding row in the \code{rna_seq_metadata} table.\cr
     One column of \code{rna_seq_metadata} must be named \code{"sample_id"} and must contain the sample IDs of the RNA-Seq experiments.
     This column is used to filter \code{rna_seq_data}: \code{rna_seq_data <- rna_seq_data[, rna_seq_metadata$sample_id]}.\cr
@@ -41,7 +41,7 @@ geoRNASeqLMMDataLoader$load(rna_seq_data_filename, rna_seq_metadata)
   }
 }
 \value{
-Data frame. Table of RNA data. Each column represents an RNA analysis, and each row represents a gene.
+Matrix. Table of RNA data. Each column represents an RNA analysis, and each row represents a gene.
 Row names are gene IDs; column names are experiment IDs. See example.
 }
 \examples{

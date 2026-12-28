@@ -10,7 +10,7 @@ LINCSLMMDGEByGene <- R6Class(
       private$fixed_effect <- as.character(terms(lmm$getFormula())[1][[3]])
       private$lmmToDataFrameMapper <- lmmToDataFrameMapper
     },
-    compute = function(rna_data_metadata, gene_id = NA, fixed_effect_new_column_name = "durg", LINCS_drug_rename_column_name = "pert_iname") {
+    compute = function(rna_data_metadata, gene_id = NA, fixed_effect_new_column_name = "drug", LINCS_drug_rename_column_name = "pert_iname") {
       if (obj_is_na(gene_id)) {
         gene_id_prn <- ""
       }else {

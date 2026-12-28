@@ -19,7 +19,7 @@ lmmLmer$compute(rna_data_metadata)
     }
   }
   \item{formula (constructor argument)}{
-    The formula for LMM computation. The formula includes mixed effects and random effects to account
+    The formula for LMM computation. The formula includes fixed effects and random effects to account
     for all the conditions under which the RNA experiments were performed.
     \itemize{
       \item Type: \code{R formula}.
@@ -27,7 +27,7 @@ lmmLmer$compute(rna_data_metadata)
   }
 }
 \value{
-An object of class \code{merMod}. This package provides the class \code{LmerLMMToDataFrameMapper} to map the \code{lmer} result into a \code{data frame}.
+An object of class \code{merMod}. This package provides the class \code{LMMLmerToDataFrameMapper} to map the \code{lmer} result into a \code{data frame}.
 }
 \examples{
 drug_names <- c("DMSO", "AM-251", "AM-251", "AM-404", "AM-404", "AM-580", "DMSO", "AM-580")
@@ -66,9 +66,9 @@ lmmLmerToDataFrameMapper <- LMMLmerToDataFrameMapper$new()
 dge <- lmmLmerToDataFrameMapper$map(result, "DDR1", "pert_iname", "drug")
 
 # Output =
-# drug            gene_id   DE_log2_FC   std.error   t.value
-# ------------------------------------------------------------
-# AM-251          DDR1      -0.600250    0.7667697   -0.7828296
-# AM-404          DDR1      -0.290125    0.7667697   -0.3783731
-# AM-580          DDR1      -0.085275    0.7667697   -0.1112133
+# drug               gene_id   DE_log2_FC   std.error   t.value
+# ----------------------------------------------------------------
+# pert_inameAM-251   DDR1      -0.600250    0.7667697   -0.7828296
+# pert_inameAM-404   DDR1      -0.290125    0.7667697   -0.3783731
+# pert_inameAM-580   DDR1      -0.085275    0.7667697   -0.1112133
 }

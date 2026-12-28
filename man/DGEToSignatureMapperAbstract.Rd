@@ -5,7 +5,7 @@
 Base class for constructor parameter \code{dgeToSignatureMapper} of many classes such as \code{BinChenDiseaseDGEDrugConnectivityScore}, and \code{BinChenDiseaseDGEDrugListConnectivityScore}.
 Maps the \link{DGE} to a \link{Gene-expression-signature}.
 The \code{map} method calculates the signature. The \code{getSignatureType} method returns the mapping strategy type name.
-This package provides two implementations: \code{MostSignificantGenesSignatureMapper} and \code{PValueAndFCThresholdSignatureMapper}.
+This package provides two implementations: \code{MostSignificantGenesSignatureMapper} and \code{ADJPValueAndFCThresholdSignatureMapper}.
 }
 \usage{
 dgeToSignatureMapperImpl <- R6Class(

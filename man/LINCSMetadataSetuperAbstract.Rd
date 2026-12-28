@@ -4,7 +4,7 @@
 \description{
 Base class for the constructor parameter \code{lincsMetadataSetuper} of the class \code{LINCSExport}.
 \cr
-Configure the metadata in GSE92742_Broad_LINCS_inst_info.txt to read gene RNA experiments data from the
+Configures the metadata in GSE92742_Broad_LINCS_inst_info.txt to read RNA experiment data from the
 LINCS archive.
 \cr
 See \code{\link{LINCSMetadataSetuper}} for more information.
@@ -16,7 +16,7 @@ LINCSMetadataSetuperImpl <- R6Class(
   "LINCSMetadataSetuperImpl",
   inherit = LINCSMetadataSetuperAbstract,
   public = list(
-    setup = function(drug_perturbation_times, rna_plates, cell_types, drugs) {
+    setup = function(drug_perturbation_times, drugs_filter) {
       # do something
     }
   )
@@ -39,14 +39,14 @@ LINCSMetadataSetuperImpl <- R6Class(
 }
 \value{
 Data frame containing configured LINCS metadata. Columns: \code{inst_id},
-\code{rna_plate}, \code{pert_id}, \code{pert_iname}, \code{pert_time}, \code{and cell_id}.
+\code{rna_plate}, \code{pert_id}, \code{pert_iname}, \code{pert_time}, and \code{cell_id}.
 }
 \examples{
 LINCSMetadataSetuperImpl <- R6Class(
   "LINCSMetadataSetuperImpl",
   inherit = LINCSMetadataSetuperAbstract,
   public = list(
-    setup = function(drug_perturbation_times, rna_plates, cell_types, drugs) {
+    setup = function(drug_perturbation_times, drugs_filter) {
       # do something
     }
   )

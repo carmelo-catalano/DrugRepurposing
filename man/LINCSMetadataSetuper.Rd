@@ -11,7 +11,7 @@ The columns used from the \file{GSE92742_Broad_LINCS_inst_info.txt} file are:
 \itemize{
   \item inst_id: sample id
   \item rna_plate: rna plate
-  \item rna_well: rna well
+  \item pert_id: id of the perturbagen
   \item pert_iname: standardized name of the perturbagen (e.g., drug name)
   \item pert_type: category of the perturbation, such as "trt_cp" (chemical treatment) or "ctl_vehicle" (control samples, typically DMSO).
   \item pert_dose: concentration of the treatment
@@ -23,8 +23,9 @@ The setup consists of the following steps:
 
 \enumerate{
     \item Filter experiments according to the rule: \code{pert_type == "trt_cp" & pert_dose == 10 & pert_time in drug_perturbation_times}
-    \item Exclude cell lines that appear with a frequency of less than 5.
-    \item Exclude experiments involving drugs not included in drug_names.
+    \item Exclude drugs that were tested on fewer than 5 cell lines.
+    \item If \code{drugs_filter} is specified, exclude experiments involving drugs not included in it.
+    \item Add the control vehicle experiments (\code{pert_type == "ctl_vehicle"}) performed on the same RNA plates at the same perturbation times.
     \item Convert the \code{pert_iname} column into a factor, ensuring that the first level is set to DMSO (control vehicle).
 }
 }
@@ -44,17 +45,17 @@ lincsMetadataSetuper$setup(drug_perturbation_times, drugs_filter)
     List of drugs for which the DGE will be computed.
     \itemize{
       \item Type: \code{vector}.
-      \item Default value: NA.
+      \item Default value: \code{NA}.
     }
   }
 }
 \value{
 Data frame containing configured LINCS metadata. Columns: \code{inst_id},
-\code{rna_plate}, \code{pert_id}, \code{pert_iname}, \code{pert_time}, \code{and cell_id}.
+\code{rna_plate}, \code{pert_id}, \code{pert_iname}, \code{pert_time}, and \code{cell_id}.
 }
 \examples{
 drug_perturbation_times <- "6"
-drugs_filter = c("AM-251", "AM-404", "AM-580")
+drugs_filter <- c("AM-251", "AM-404", "AM-580")
 
 lincsMetadataSetuper <- LINCSMetadataSetuper$new()
 lincsMetadataSetuper$setup(drug_perturbation_times, drugs_filter)

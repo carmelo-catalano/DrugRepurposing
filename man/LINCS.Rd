@@ -64,9 +64,9 @@ For each row in the table GSE92742_Broad_LINCS_inst_info.txt, there is a corresp
 GSE92742_Broad_LINCS_Level3_INF_mlr12k_n1319138x12328.gctx. The column name matches the
 \code{inst_id} column in GSE92742_Broad_LINCS_inst_info.txt.
 \cr
-The table contains only one row, which represents the gene expression level.
+Each row corresponds to a gene and contains its expression levels.
 \cr
-Data follow the "normal distribution".
+The data follow the "normal distribution".
 \cr
 See example below.
 \cr

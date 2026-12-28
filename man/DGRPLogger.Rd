@@ -7,11 +7,11 @@ The class cannot be instantiated; you must use the already instantiated object \
 \code{dgrpLogger} has two methods: \code{config} and \code{log}.\cr
 \cr
 \bold{\code{dgrpLogger$config}}\cr
-The \code{config} method allows you to change the logging behavior, there are three modes:\cr
+The \code{config} method allows you to change the logging behavior; there are three modes:\cr
 \bold{CONSOLE}: prints logs to the screen (default).\cr
 \bold{FILE}: writes logs to a file. \cr
 \bold{CONSOLE and FILE}: both prints to the screen and writes to a file.\cr
-Many functions in DrugRepurposing log information through \code{dgrpLogger} instance and follow the behavior configured via \code{dgrpLogger$config}\cr
+Many functions in DrugRepurposing log information through the \code{dgrpLogger} instance and follow the behavior configured via \code{dgrpLogger$config}.\cr
 \cr
 \bold{\code{dgrpLogger$log}}\cr
 \code{dgrpLogger$log} prints log messages.
@@ -35,7 +35,7 @@ dgrpLogger$log("Hello world")
     }
   }
   \item{message (log method)}{
-    Message to log..
+    Message to log.
     \itemize{
       \item Type: \code{boolean}.
     }

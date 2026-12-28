@@ -6,13 +6,13 @@ Maps the output of \code{lmer} to a \code{data.frame}. The output of \code{lmer}
 \cr
 When the LMM fixed effect assumes more than two values, the \link{DGE} is computed for
 each value of the fixed effect except for the control state. In this case,
-\code{fixed_effect_column_name} and \code{fixed_effect_new_column_name} should be specified.
+\code{lmm_fixed_effect_column_name} and \code{lmm_fixed_effect_new_column_name} should be specified.
 \cr
 This class is derived from \code{LMMToDataFrameMapperAbstract}.
 }
 \usage{
 lmmLmerToDataFrameMapper <- LMMLmerToDataFrameMapper$new()
-lmmLmerToDataFrameMapper$map(LMM_output, gene_id, fixed_effect_column_name, fixed_effect_new_column_name)
+lmmLmerToDataFrameMapper$map(LMM_output, gene_id, lmm_fixed_effect_column_name, lmm_fixed_effect_new_column_name)
 }
 \arguments{
   \item{LMM_output}{
@@ -22,7 +22,7 @@ lmmLmerToDataFrameMapper$map(LMM_output, gene_id, fixed_effect_column_name, fixe
     }
   }
   \item{gene_id}{
-    Gene id. If specified, it is added to the output table. The column is populated with the same value \code{"gene_id"}.
+    Gene id. If specified, it is added to the output table. The column is populated with the value of \code{gene_id}.
     \cr
     It is not used for the computation.
     \itemize{
@@ -30,24 +30,24 @@ lmmLmerToDataFrameMapper$map(LMM_output, gene_id, fixed_effect_column_name, fixe
       \item Default value: \code{NA}.
     }
   }
-  \item{fixed_effect_column_name}{
-    This field is needed when fixed effect assumes more then two values.
-    \code{fixed_effect_column_name} specifies the name of the fixed effect of the LMM.
+  \item{lmm_fixed_effect_column_name}{
+    This field is needed when the fixed effect assumes more than two values.
+    \code{lmm_fixed_effect_column_name} specifies the name of the fixed effect of the LMM.
     \itemize{
       \item Type: \code{character}.
       \item Default value: \code{NA}.
     }
   }
-  \item{fixed_effect_new_column_name}{
+  \item{lmm_fixed_effect_new_column_name}{
     When the \code{LMM} fixed effect assumes more than two values, the \link{DGE} is computed for
     each value of the fixed effect except for the control state.
     \cr
-    \code{fixed_effect_new_column_name} specify the name of the column containing the DGE in
-    the LMM output table.
+    \code{lmm_fixed_effect_new_column_name} specifies the name of the output column that contains the values of the fixed effect
+    (e.g., the drug names).
     \cr
-    If \code{fixed_effect_new_column_name = NULL} then \code{fixed_effect_column_name} will be used.
+    If \code{lmm_fixed_effect_new_column_name = NA}, then \code{lmm_fixed_effect_column_name} will be used.
     \cr
-    This field is needed when fixed effect assumes more then two values.
+    This field is needed when the fixed effect assumes more than two values.
     \itemize{
       \item Type: \code{character}.
       \item Default value: \code{NA}.
@@ -55,20 +55,20 @@ lmmLmerToDataFrameMapper$map(LMM_output, gene_id, fixed_effect_column_name, fixe
   }
 }
 \value{
-\code{Data frame}. Columns: \code{fixed_effect_new_column_name} (optional), \code{gene_id} (optional), \code{DE_log2_FC}, \code{std.error}, \code{t.value}.
+\code{Data frame}. Columns: \code{lmm_fixed_effect_new_column_name} (optional), \code{gene_id} (optional), \code{DE_log2_FC}, \code{std.error}, \code{t.value}.
 The \code{lmer} function does not return the parameter \code{p-value}; hence, the output does not contain the columns \code{p.value} and \code{adj.p.value}.
 }
 \examples{
 LMM_output <- merMod
 gene_id <- "DDR1"
-fixed_effect_column_name <- "pert_iname"
-fixed_effect_new_column_name <- "drug"
+lmm_fixed_effect_column_name <- "pert_iname"
+lmm_fixed_effect_new_column_name <- "drug"
 lmmLmerToDataFrameMapper <- LMMLmerToDataFrameMapper$new()
-lmmLmerToDataFrameMapper$map(LMM_output, gene_id, fixed_effect_column_name, fixed_effect_new_column_name)
+lmmLmerToDataFrameMapper$map(LMM_output, gene_id, lmm_fixed_effect_column_name, lmm_fixed_effect_new_column_name)
 # Output example:
-# drug            gene_id   DE_log2_FC   std.error   t.value
+# drug                      gene_id   DE_log2_FC   std.error   t.value
 # ----------------------------------------------------------
-# AM-251          DDR1      -0.047038    0.073635    -0.639
-# AM-404          DDR1      -0.199576    0.071673    -2.785
-# AM-580          DDR1       0.051221    0.055126     0.929
+# pert_inameAM-251          DDR1      -0.047038    0.073635    -0.639
+# pert_inameAM-404          DDR1      -0.199576    0.071673    -2.785
+# pert_inameAM-580          DDR1       0.051221    0.055126     0.929
 }

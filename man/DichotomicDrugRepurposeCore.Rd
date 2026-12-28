@@ -4,18 +4,18 @@
 \description{
 Given a disease RNA data analysis and a list of drug DGEs, \code{DichotomicDrugRepurposeCore} computes the connectivity score between the disease and the drugs.
 \cr
-This class composes the classes \code{DichotomicDGE} and \code{BinChenDiseaseDGEDrugListConnectivityScore}.
+This class composes a derived class of \code{DichotomicDGEAbstract} and the class \code{BinChenDiseaseDGEDrugListConnectivityScore}.
 \cr
 \code{DichotomicDrugRepurposeCore} may process different types of disease RNA data depending on
 the \code{dichotomicCustomTypeDGE} parameter.
 \cr
-DrugRepurposing provides two implementation for the parameter \code{dichotomicCustomTypeDGE}:
-DichotomicDGE, and DichotomicVoomDGE.
+DrugRepurposing provides two implementations for the parameter \code{dichotomicCustomTypeDGE}:
+\code{DichotomicDGE} and \code{DichotomicVoomDGE}.
 }
 \usage{
 dichotomicVoomDGE <- DichotomicVoomDGE$new()
 dichotomicDrugRepurposeCore <- DichotomicDrugRepurposeCore$new(dichotomicVoomDGE)
-dichotomicDrugRepurposeCore$compute(rna_data, sample_01_map,, drugs, drugs_genes,
+dichotomicDrugRepurposeCore$compute(rna_data, sample_01_map, drug_signatures, drugs_genes,
         random_distribution_size, disease_name, drug_perturbation_time,
         filter_by_protein_coding, parallel_computation,
         signature_mapper_parameter
@@ -105,10 +105,10 @@ dichotomicDrugRepurposeCore$compute(rna_data, sample_01_map,, drugs, drugs_genes
   \item{signature_mapper_parameter}{
     Parameter used by the class specified in the constructor argument \code{dgeToSignatureMapper}.
     \cr
-    The mapper may use this parameter during the mapping process. If not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
+    The mapper may use this parameter during the mapping process. If \code{dgeToSignatureMapper} is not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
     in this case, \code{signature_mapper_parameter} corresponds to \code{n_most_significant_genes}.
     \itemize{
-      \item Default value: \code{MostSignificantGenesSignatureMapper}.
+      \item Default value: \code{NA} (the value set in the mapper constructor is used).
     }
   }
   \item{dichotomicCustomTypeDGE (constructor argument)}{
@@ -138,7 +138,7 @@ dichotomicDrugRepurposeCore$compute(rna_data, sample_01_map,, drugs, drugs_genes
   }
 }
 \value{
-Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{disease}, \code{disease_signature_type}, \code{drug_perturbation_time}.
+Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{p.value}, \code{adj.p.value}, \code{disease} (optional), \code{disease_signature_type}, \code{drug_perturbation_time} (optional).
 }
 \examples{
 rna_data <- matrix(
@@ -151,7 +151,7 @@ rna_data <- matrix(
   nrow = 8,
   ncol = 4,
   dimnames = list(
-    c(1, 2, 3, 9, 10, 11, 12, 13),
+    c(780, 7849, 2049, 2101, 8717, 10594, 826, 11224),
     c("GSM1", "GSM2", "GSM3", "GSM4")
   )
 )
@@ -159,17 +159,17 @@ rna_data <- matrix(
 sample_01_map <- "1X01"
 
 # How the map is applied:
-#           1      X      0      1
-# GeneID   GSM1   GSM2   GSM3   GSM4
-# 1        262    116    111    162
+#          1          X          0          1
+# GeneID   GSM1       GSM2       GSM3       GSM4
+# 780      6.930737   6.554589   6.643856   5.954196
 # ...
 #
 #
 # GSM1, GSM4 = IPF; GSM3 = control; GSM2 = excluded
 
-drugs <- data.frame(
+drug_signatures <- data.frame(
   name = c("A-23187", "A-443644", "AG-490", "AG-494", "AG-957", "AM-404"),
-  filename = c("drugs_dge/A-23187.Rds", "drugs_dge/A-443644.Rds", "drugs_dge/AG-490.Rds",
+  signature_reference = c("drugs_dge/A-23187.Rds", "drugs_dge/A-443644.Rds", "drugs_dge/AG-490.Rds",
   "drugs_dge/AG-494.Rds", "drugs_dge/AG-957.Rds", "drugs_dge/AM-404.Rds")
 )
 drugs_genes <- c(780, 7849, 2049, 2101, 8717, 10594, 826, 11224, 6158)
@@ -178,23 +178,23 @@ disease_name <- "IPF"
 drug_perturbation_time <- "6h"
 filter_by_protein_coding <- FALSE
 parallel_computation <- TRUE
-signature_mapper_parameter <- 150
+signature_mapper_parameter <- 8
 
-dichotomicVoomDGE <- DichotomicVoomDGE$new()
-dichotomicDrugRepurposeCore <- DichotomicDrugRepurposeCore$new(dichotomicVoomDGE)
+dichotomicDGE <- DichotomicDGE$new()
+dichotomicDrugRepurposeCore <- DichotomicDrugRepurposeCore$new(dichotomicDGE)
 dichotomicDrugRepurposeCore$compute(rna_data, sample_01_map,
-        drugs, drugs_genes,random_distribution_size, disease_name,
+        drug_signatures, drugs_genes, random_distribution_size, disease_name,
         drug_perturbation_time, filter_by_protein_coding, parallel_computation,
         signature_mapper_parameter
 )
 
-# Output:
+# Output (p.value and adj.p.value columns not shown):
 # drug        connectivity_score   disease  disease_signature_type  drug_perturbation_time
 # ----------------------------------------------------------------------------------------
-# A-23187     0.0006964073         ipf      100 MostSignificantGenes  6h
-# A-443644    -0.0753171062        ipf      100 MostSignificantGenes  6h
-# AG-490      0.0047974725         ipf      100 MostSignificantGenes  6h
-# AG-494      0.3687839200         ipf      100 MostSignificantGenes  6h
-# AG-957      -0.2329153916        ipf      100 MostSignificantGenes  6h
-# AM-404      0.4272237341         ipf      100 MostSignificantGenes  6h
+# A-23187     0.0006964073         IPF      8 MostSignificantGenes    6h
+# A-443644    -0.0753171062        IPF      8 MostSignificantGenes    6h
+# AG-490      0.0047974725         IPF      8 MostSignificantGenes    6h
+# AG-494      0.3687839200         IPF      8 MostSignificantGenes    6h
+# AG-957      -0.2329153916        IPF      8 MostSignificantGenes    6h
+# AM-404      0.4272237341         IPF      8 MostSignificantGenes    6h
 }

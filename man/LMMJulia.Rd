@@ -10,6 +10,7 @@ In contrast, the \code{fit} function from the Julia environment is approximately
 To use this function, the Julia environment must be installed on the system.
 }
 \usage{
+JuliaSetuper$new()$setup() # the Julia environment must be initialized first
 juliaLMM <- LMMJulia$new(formula)
 juliaLMM$compute(rna_data_metadata)
 }
@@ -21,7 +22,7 @@ juliaLMM$compute(rna_data_metadata)
     }
   }
   \item{formula (constructor argument)}{
-    The formula for LMM computation. The formula includes mixed effects and random effects to account
+    The formula for LMM computation. The formula includes fixed effects and random effects to account
     for all the conditions under which the RNA experiments were performed.
     \itemize{
       \item Type: \code{R formula}.
@@ -29,7 +30,7 @@ juliaLMM$compute(rna_data_metadata)
   }
 }
 \value{
-The output of a Julia call is an R Environment. This package provides the class \code{JuliaLMMToDataFrameMapper} to extract the content.
+The output of a Julia call is an R Environment. This package provides the class \code{LMMJuliaToDataFrameMapper} to extract the content.
 }
 \examples{
 drug_names <- c("DMSO", "AM-251", "AM-251", "AM-404", "AM-404", "AM-580", "DMSO", "AM-580")
@@ -58,15 +59,16 @@ rna_data_metadata <- data.frame(
 # AML008      XA35        AM-580       CD34      9.003900
 
 formula <- gene_expression ~ pert_iname + (1 | cell_id) + (1 | rna_plate)
+JuliaSetuper$new()$setup() # the Julia environment must be initialized first
 juliaLMM <- LMMJulia$new(formula)
 result <- juliaLMM$compute(rna_data_metadata)
 lmmJuliaToDataFrameMapper <- LMMJuliaToDataFrameMapper$new()
 dge <- lmmJuliaToDataFrameMapper$map(result, "DDR1", "pert_iname", "drug")
 
 # dge output example:
-# drug            gene_id   DE_log2_FC   std.error   t.value      p.value     adj.p.value
-# ---------------------------------------------------------------------------------------
-# AM-251          DDR1      -0.600250    0.7667697   -0.7828296   0.4337272   0.9114472
-# AM-404          DDR1      -0.290125    0.7667697   -0.3783731   0.7051535   0.9114472
-# AM-580          DDR1      -0.085275    0.7667697   -0.1112133   0.9114472   0.9114472
+# drug                 gene_id   DE_log2_FC   std.error   t.value      p.value     adj.p.value
+# --------------------------------------------------------------------------------------------
+# pert_iname: AM-251   DDR1      -0.600250    0.7667697   -0.7828296   0.4337272   0.9114472
+# pert_iname: AM-404   DDR1      -0.290125    0.7667697   -0.3783731   0.7051535   0.9114472
+# pert_iname: AM-580   DDR1      -0.085275    0.7667697   -0.1112133   0.9114472   0.9114472
 }

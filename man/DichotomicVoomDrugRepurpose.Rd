@@ -4,7 +4,7 @@
 \description{
 Given a disease RNA-Seq analysis and a list of drug DGEs (\link{DGE}), \code{DichotomicVoomDrugRepurpose} computes the
 connectivity score between the disease and the drugs. This class composes the
-classes \code{DichotomicDGE} and \code{BinChenDiseaseDGEDrugListConnectivityScore}
+classes \code{DichotomicVoomDGE} and \code{BinChenDiseaseDGEDrugListConnectivityScore}
 through the \code{DichotomicDrugRepurposeCore} class.
 \cr
 Disease RNA-Seq data must be expressed as counts.
@@ -12,7 +12,7 @@ Disease RNA-Seq data must be expressed as counts.
 \usage{
 dichotomicVoomDrugRepurpose <- DichotomicVoomDrugRepurpose$new()
 dichotomicVoomDrugRepurpose$compute(
-  rna_seq, sample_01_map, drugs, drugs_genes, random_distribution_size, disease_name,
+  rna_seq, sample_01_map, drug_signatures, drugs_genes, random_distribution_size, disease_name,
   drug_perturbation_time, filter_by_protein_coding, parallel_computation,
   signature_mapper_parameter
 )
@@ -29,9 +29,9 @@ dichotomicVoomDrugRepurpose$compute(
     }
   }
   \item{sample_01_map}{
-    The map has the same length as the number of columns in the \code{rna_data} table.
+    The map has the same length as the number of columns in the \code{rna_seq} table.
     Each character represents the type of the corresponding column in
-    \code{rna_data} table (i.e., the group):
+    \code{rna_seq} table (i.e., the group):
     0 = control sample, 1 =  test sample (altered state), X = excluded sample.
     Instead of using 0 and 1, you can label samples as C (control) and T (test).
     \itemize{
@@ -101,10 +101,10 @@ dichotomicVoomDrugRepurpose$compute(
   \item{signature_mapper_parameter}{
     Parameter used by the class specified in the constructor argument \code{dgeToSignatureMapper}.
     \cr
-    The mapper may use this parameter during the mapping process. If not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
+    The mapper may use this parameter during the mapping process. If \code{dgeToSignatureMapper} is not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
     in this case, \code{signature_mapper_parameter} corresponds to \code{n_most_significant_genes}.
     \itemize{
-      \item Default value: \code{MostSignificantGenesSignatureMapper}.
+      \item Default value: \code{NA} (the value set in the mapper constructor is used).
     }
   }
   \item{geneFilter (constructor argument)}{
@@ -134,7 +134,7 @@ dichotomicVoomDrugRepurpose$compute(
   }
 }
 \value{
-Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{disease}, \code{disease_signature_type}, \code{drug_perturbation_time}. The column \code{drug_perturbation_time} is optional.
+Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{p.value}, \code{adj.p.value}, \code{disease} (optional), \code{disease_signature_type}, \code{drug_perturbation_time} (optional).
 }
 \examples{
 rna_seq <- matrix(
@@ -153,9 +153,9 @@ rna_seq <- matrix(
 )
 
 sample_01_map <- "1X01"
-drugs <- data.frame(
+drug_signatures <- data.frame(
   name = c("A-23187", "A-443644", "AG-490", "AG-494", "AG-957", "AM-404"),
-  filename = c("drugs_dge/A-23187.Rds", "drugs_dge/A-443644.Rds", "drugs_dge/AG-490.Rds",
+  signature_reference = c("drugs_dge/A-23187.Rds", "drugs_dge/A-443644.Rds", "drugs_dge/AG-490.Rds",
                "drugs_dge/AG-494.Rds", "drugs_dge/AG-957.Rds", "drugs_dge/AM-404.Rds")
 )
 drugs_genes <- c(1, 2, 3, 9, 10, 11, 12, 13, 6158)
@@ -164,7 +164,7 @@ dichotomicVoomDrugRepurpose <- DichotomicVoomDrugRepurpose$new()
 dichotomicVoomDrugRepurpose$compute(
   rna_seq = rna_seq,
   sample_01_map = sample_01_map,
-  drugs = drugs,
+  drug_signatures = drug_signatures,
   drugs_genes = drugs_genes,
   random_distribution_size = 10^5,
   disease_name = "IPF",
@@ -173,13 +173,13 @@ dichotomicVoomDrugRepurpose$compute(
   parallel_computation = FALSE,
   signature_mapper_parameter = 8
 )
-# Output:
+# Output (p.value and adj.p.value columns not shown):
 # drug        connectivity_score   disease  disease_signature_type  drug_perturbation_time
 # ----------------------------------------------------------------------------------------
-# A-23187     0.0006964073         ipf      100 MostSignificantGenes  6h
-# A-443644    -0.0753171062        ipf      100 MostSignificantGenes  6h
-# AG-490      0.0047974725         ipf      100 MostSignificantGenes  6h
-# AG-494      0.3687839200         ipf      100 MostSignificantGenes  6h
-# AG-957      -0.2329153916        ipf      100 MostSignificantGenes  6h
-# AM-404      0.4272237341         ipf      100 MostSignificantGenes  6h
+# A-23187     0.0006964073         IPF      8 MostSignificantGenes    6h
+# A-443644    -0.0753171062        IPF      8 MostSignificantGenes    6h
+# AG-490      0.0047974725         IPF      8 MostSignificantGenes    6h
+# AG-494      0.3687839200         IPF      8 MostSignificantGenes    6h
+# AG-957      -0.2329153916        IPF      8 MostSignificantGenes    6h
+# AM-404      0.4272237341         IPF      8 MostSignificantGenes    6h
 }

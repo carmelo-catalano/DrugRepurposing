@@ -6,7 +6,7 @@ LINCSExport <- R6Class(
         private$lincsMetadataSetuper <- LINCSMetadataSetuper$new()
       }else {
         if (!"LINCSMetadataSetuperAbstract" %in% class(lincsMetadataSetuper))
-          stop("the lincsExperimentMetaDataSetuper instance must be of type LINCSMetadataSetuperAbstract")
+          stop("the lincsMetadataSetuper instance must be of type LINCSMetadataSetuperAbstract")
         private$lincsMetadataSetuper <- lincsMetadataSetuper
       }
       lincsGCTXDataRowLoader <- LINCSGCTXDataRowLoader$new(gctx_archive_filename)

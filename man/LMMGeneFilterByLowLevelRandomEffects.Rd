@@ -2,11 +2,11 @@
 \alias{LMMGeneFilterByLowLevelRandomEffects}
 \title{Filter samples associated with low-level grouping variables of a random effect}
 \description{
-A common guideline is that a random effect should have at least five levels for its associated grouping variable.
+By default, each level of the grouping variable of a random effect must be represented by at least five samples.
 Since this requirement may vary depending on the experimental design, it is possible to adjust
 this threshold using the \code{random_effects_level_threshold} argument.
 \cr
-This class filters out samples associated with grouping variables that has fewer levels than the
+This class filters out the samples that belong to levels of the grouping variable with fewer samples than the
 specified threshold. Please note that this class currently supports only one random effect.
 \cr
 If \code{random_effects_level_threshold = 0}, no data is filtered.
@@ -28,7 +28,7 @@ lmmGeneFilterByLowLevelRandomEffects$filter(rna_data, rna_metadata, random_effec
   }
   \item{rna_metadata}{
     RNA metadata table associated with the RNA data table.\cr
-    The metadata contains the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
+    The metadata contain the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
     For each RNA sample column in the RNA data table, there must be a corresponding row in the \code{rna_metadata} table.\cr
     One column of \code{rna_metadata} must be named \code{"sample_id"} and must contain the sample IDs of the RNA experiments.
     This column is used to filter \code{rna_data}: \code{rna_data <- rna_data[, rna_metadata$sample_id]}.\cr
@@ -43,8 +43,8 @@ lmmGeneFilterByLowLevelRandomEffects$filter(rna_data, rna_metadata, random_effec
       \item Type: \code{character}.
     }
   }
-  \item{random_effects_level_threshold (constructor parameter)}{
-    This argument specifies the minimum threshold for the number of levels in the grouping variable.
+  \item{random_effects_level_threshold (constructor argument)}{
+    This argument specifies the minimum number of samples for each level of the grouping variable.
     \itemize{
       \item Type: \code{integer}.
       \item Default value: \code{5}.

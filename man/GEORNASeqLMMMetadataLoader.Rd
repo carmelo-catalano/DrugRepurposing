@@ -1,13 +1,13 @@
 \name{GEORNASeqLMMMetadataLoader}
 \alias{GEORNASeqLMMMetadataLoader}
-\title{Load RNA-Seq data from files sourced from NCBI along with the corresponding metadata}
+\title{Load the metadata of RNA-Seq data sourced from NCBI}
 \description{
-Load RNA-Seq data from files sourced from NCBI (\url{https://www.ncbi.nlm.nih.gov/}) along with the corresponding metadata.
-These data and metadata must be suitable for Linear Mixed Model (LMM) analysis.
+Load the metadata of RNA-Seq data sourced from NCBI (\url{https://www.ncbi.nlm.nih.gov/}) from a CSV file.
+These metadata must be suitable for Linear Mixed Model (LMM) analysis.
 }
 \usage{
-geoRNASeqLMMDataLoader <- GEORNASeqLMMMetadataLoader$new()
-geoRNASeqLMMDataLoader$load(rna_seq_metadata_filename, sample_status_column_name, sample_statuses_to_be_tested, sample_statuses_map, sample_id_column_name, additional_columns)
+geoRNASeqLMMMetadataLoader <- GEORNASeqLMMMetadataLoader$new()
+geoRNASeqLMMMetadataLoader$load(rna_seq_metadata_filename, sample_status_column_name, sample_statuses_to_be_tested, sample_statuses_map, sample_id_column_name, additional_columns)
 }
 \arguments{
   \item{rna_seq_metadata_filename}{
@@ -19,9 +19,9 @@ geoRNASeqLMMDataLoader$load(rna_seq_metadata_filename, sample_status_column_name
     \cr
     The metadata contain the control/altered status of each sample, along with additional conditions.
     \cr
-    This package has been tested on Illumina RNA-Seq data downloaded from url{https://www.ncbi.nlm.nih.gov/}.
+    This package has been tested on Illumina RNA-Seq data downloaded from \url{https://www.ncbi.nlm.nih.gov/}.
     \cr
-    The status column must be a factor. The first level of the factor must be the "control" state.
+    The status column is converted into a factor, whose levels are the elements of \code{sample_statuses_map}.
     \cr
     See example below.
     \itemize{
@@ -47,7 +47,9 @@ geoRNASeqLMMDataLoader$load(rna_seq_metadata_filename, sample_status_column_name
     Vector specifying the type (Control or Disease) for each element in \code{sample_statuses_to_be_tested}.
     The “Control” status must be the first element of \code{sample_statuses_map}, and \code{sample_statuses_to_be_tested} must be ordered accordingly.
     \cr
-    Example: for the vector in the example \code{sample_statuses_to_be_tested}, the map could be c("Control","ALS","ALS").
+    Example: for the vector in the example \code{sample_statuses_to_be_tested}, the map could be c("Control", "ALS", "ALS_and_other").
+    \cr
+    The elements must be distinct, because they are used as factor levels.
     \itemize{
       \item Type: \code{vector}.
     }
@@ -110,12 +112,12 @@ rna_seq_metadata <- geoRNASeqLMMMetadataLoader$load(
 # output
 
 # rna_seq_metadata
-# sample_id   tissue               tissue_status
+# sample_id   tissue_status   tissue
 # ----------------------------------------------
-# GSM1        Cerebellum           ALS
-# GSM3        Cortex Sensory       ALS
-# GSM4        Cortex Frontal       Control
-# GSM5        Cortex Sensory       Control
-# GSM6        Cortex Frontal       ALS
+# GSM1        ALS             Cerebellum
+# GSM3        ALS             Cortex Sensory
+# GSM4        Control         Cortex Frontal
+# GSM5        Control         Cortex Sensory
+# GSM6        ALS             Cortex Frontal
 
 }

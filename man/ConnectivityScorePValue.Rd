@@ -6,8 +6,8 @@ Computes the connectivity score p-value. The p-value is calculated by comparing 
 \deqn{\frac{\sum (\text{random connectivity score distribution} < \text{connectivity score})}{\text{length(random connectivity score distribution)}}}
 }
 \usage{
-ConnectivityScorePValue$new()
-ConnectivityScorePValue$compute(connectivity_score, random_connectivity_score_distribution)
+connectivityScorePValue <- ConnectivityScorePValue$new()
+connectivityScorePValue$compute(connectivity_score, random_connectivity_score_distribution)
 }
 \arguments{
   \item{connectivity_score}{

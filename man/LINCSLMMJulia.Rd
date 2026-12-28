@@ -42,9 +42,10 @@ rna_data_metadata <- data.frame(
   gene_expression = c(8.308500, 8.333750, 7.146400, 7.538700, 8.561700, 7.506200, 8.372150, 9.003900)
 )
 
+JuliaSetuper$new()$setup() # the Julia environment must be initialized first
 lincsLMMJulia <- LINCSLMMJulia$new()
 result <- lincsLMMJulia$compute(rna_data_metadata)
-result_table <- julia_call("coeftable", result)
+result_table <- JuliaCall::julia_call("coeftable", result)
 result_table <- JuliaCall::field(result_table, "cols")
 
 }

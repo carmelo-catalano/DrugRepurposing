@@ -10,7 +10,7 @@ The input consists of two groups of RNA data analysis from tissues under differe
 \cr
 Unlike the dichotomous case, where groups are divided only into "control/altered state", additional conditions exist under which the experiments were conducted. For instance, multiple RNA plates were used, or tissues originated from different parts of the body.
 \cr
-RNA data must follow "normal distribution", which is typical for RNA microarray analysis.
+RNA data must follow the "normal distribution", which is typical for RNA microarray analysis.
 \cr
 For RNA data following a "negative binomial distribution", refer to \code{\link{LMMVoomDGEDream}}, \code{\link{LMMVoomDGEJulia}}, or \code{\link{LMMVoomDGELmer}}.
 }
@@ -19,7 +19,7 @@ lmmDGELmer <- LMMDGELmer$new()
 lmmDGELmer$compute(rna_data, rna_metadata, formula, filter_by_protein_coding)
 }
 \arguments{
-  Same as in \code{LMMDGEAbstract}
+  Same as in \code{LMMDGEAbstract}.
 }
 \value{
 Data frame. Columns: \code{gene_id}, \code{DE_log2_FC}, \code{std.error}, \code{t.value}.

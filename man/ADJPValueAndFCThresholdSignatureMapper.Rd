@@ -3,8 +3,8 @@
 \title{Extract the most significant genes based on adjusted p-value and differential gene expression}
 \description{
     Extract the most significant genes from the input \code{\link{DGE}} table.\cr
-    Significance is determined based on the adjusted p-value and the differential gene expression.\cr
-    The \code{\link{DGE}} table’s rows with adjusted p-value greater than a given threshold and differential gene expression less than a given threshold are removed.\cr
+    Significance is determined based on the adjusted p-value and the absolute value of the differential gene expression.\cr
+    The \code{\link{DGE}} table’s rows with adjusted p-value greater than a given threshold or absolute differential gene expression less than a given threshold are removed.\cr
     The output table is structured as a data.frame with two columns:
     \itemize{
             \item The first column, named "gene_id", contains the gene identifiers.
@@ -14,7 +14,7 @@
 }
 
 \usage{
-  adjPValueAndFCThresholdSignatureMapper <- ADJPValueAndFCThresholdSignatureMapper$new(p.value_threshold, DE_log2_FC_threshold)
+  adjPValueAndFCThresholdSignatureMapper <- ADJPValueAndFCThresholdSignatureMapper$new(adj.p.value_threshold, DE_log2_FC_threshold)
   adjPValueAndFCThresholdSignatureMapper$map(dge)
   adjPValueAndFCThresholdSignatureMapper$getSignatureType()
 }
@@ -27,8 +27,8 @@
     }
   }
   \item{adj.p.value_threshold (constructor argument)}{
-    p-value threshold.
-    \itemize{
+    Adjusted p-value threshold.
+\itemize{
       \item Type: \code{float}
       \item Default value: \code{0.001}.
     }
@@ -58,7 +58,7 @@
 
 # dge =
 # gene_id   DE_log2_FC   std.error   t.value   p.value   adj.p.value
---------------------------------------------------------------------
+# --------------------------------------------------------------------
 # 1         3.411        0.156       2.621     0.0003    0.0020
 # 10        0.201        0.218       0.924     0.0010    0.0030
 # 100       0.207        0.169       1.228     0.0912    0.1012

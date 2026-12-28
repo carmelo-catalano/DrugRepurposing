@@ -10,10 +10,10 @@ Unlike the dichotomous case, where groups are divided only into "control/altered
 \cr
 RNA data must follow a negative binomial distribution, which is typical for RNA-Seq analyses. For RNA data following a normal distribution, refer to \code{LMMDGEDream}, \code{LMMDGEJulia}, or \code{LMMDGELmer}.
 \cr
-Both \code{tissue_statuses_to_be_tested} and \code{tissue_statuses_map} must have a length of 2. The input RNA-Seq data and metadata files are sourced from NCBI (https://www.ncbi.nlm.nih.gov/).
+The input RNA-Seq data and metadata files are sourced from NCBI (\url{https://www.ncbi.nlm.nih.gov/}).
 }
 \usage{
-lmmVoomDGE = LMMVoomDGEDream$new()
+lmmVoomDGE <- LMMVoomDGEDream$new()
 geoRNASeqLMMVoomDGECore <- GEORNASeqLMMVoomDGECore$new(lmmVoomDGE)
 geoRNASeqLMMVoomDGECore$compute(
   rna_seq_data_filename,
@@ -42,7 +42,7 @@ geoRNASeqLMMVoomDGECore$compute(
   }
   \item{rna_seq_metadata}{
     RNA-Seq metadata table associated with the RNA-Seq data table.\cr
-    The metadata contains the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
+    The metadata contain the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
     For each RNA-Seq sample column in the RNA-Seq data table, there must be a corresponding row in the \code{rna_seq_metadata} table.\cr
     One column of \code{rna_seq_metadata} must be named \code{"sample_id"} and must contain the sample IDs of the RNA-Seq experiments.
     This column is used to filter \code{rna_seq_data}: \code{rna_seq_data <- rna_seq_data[, rna_seq_metadata$sample_id]}.\cr
@@ -63,14 +63,14 @@ geoRNASeqLMMVoomDGECore$compute(
       \item Type: \code{formula}.
     }
   }
-  \item{random_effect_column_name}{
+  \item{random_effect_column_names}{
     This argument specifies the name of the random effect column used to filter out low-level grouping variables.
     \itemize{
       \item Type: \code{character}.
     }
   }
   \item{sample_status_column_name}{
-    This argument specifies the name of the samples status column used to filter out non-significant genes.
+    This argument specifies the name of the sample status column used to filter out non-significant genes.
     \cr
     See \code{\link{LowCountsGeneFilter}} for more information.
     \itemize{
@@ -89,7 +89,6 @@ geoRNASeqLMMVoomDGECore$compute(
     Instance of a class used to compute the disease DGE using LMM.
     \itemize{
       \item Type: a class derived from \code{\link{LMMVoomDGEAbstract}}.
-      \item Default value: an instance of \code{\link{LMMVoomDreamDGE}}.
     }
   }
   \item{lmmGeneFilter (constructor argument)}{
@@ -106,7 +105,7 @@ Data frame. Columns: \code{DE_log2_FC}, \code{std.error}, \code{t.value}, \code{
 \cr
 \code{DE_log2_FC} represents differential expression = log2 fold change.
 \cr
-\code{Lmer} does not return p-value fields. Therefore, when LMM is computed using \code{lmer}, the fields \code{p.value} and \code{adj.p.value} are not included.
+\code{lmer} does not return p-value fields. Therefore, when LMM is computed using \code{lmer}, the fields \code{p.value} and \code{adj.p.value} are not included.
 }
 \examples{
 rna_seq_data_filename <- "/home/user/rna/GSE153960_raw_counts_GRCh38.p13_NCBI.tsv.gz"
@@ -138,7 +137,7 @@ random_effect_column_names <- "tissue"
 sample_status_column_name <- "tissue_status"
 filter_by_protein_coding <- FALSE
 
-lmmVoomDGE = LMMVoomDGEDream$new()
+lmmVoomDGE <- LMMVoomDGEDream$new()
 geoRNASeqLMMVoomDGECore <- GEORNASeqLMMVoomDGECore$new(lmmVoomDGE)
 geoRNASeqLMMVoomDGECore$compute(
   rna_seq_data_filename,

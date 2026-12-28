@@ -1,12 +1,12 @@
 \name{JuliaSetuper}
 \alias{JuliaSetuper}
-\title{Initialize the Julia environment for use in R environment}
+\title{Initialize the Julia environment for use in the R environment}
 \description{
-Initialize the Julia environment for use in R environment.
+Initialize the Julia environment for use in the R environment.
 To use this function, the Julia environment must be installed on the system.
 }
 \usage{
-BLAS_num_threads = 5
+BLAS_num_threads <- 5
 juliaSetuper <- JuliaSetuper$new()
 juliaSetuper$setup(BLAS_num_threads)
 }

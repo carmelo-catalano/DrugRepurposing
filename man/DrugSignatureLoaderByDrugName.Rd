@@ -68,5 +68,5 @@ drugSignatureLoaderByDrugName$load(drug_name)
 # 2         -0.49695520
 # 9          0.17120068
 # 14        -1.50805486
-# 16         0.22891166
+# 16         1.22891166
 }

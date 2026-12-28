@@ -13,8 +13,8 @@ The input RNA-Seq data file is sourced from NCBI (\url{https://www.ncbi.nlm.nih.
 }
 \usage{
 geoRNASeqDichotomicVoomDrugRepurpose <- GEORNASeqDichotomicVoomDrugRepurpose$new()
-geoRNASeqDichotomicVoomDrugRepurpose$compute(rna_seq_data_filename,
-        rna_seq_data_filename, sample_01_map, drugs,
+geoRNASeqDichotomicVoomDrugRepurpose$compute(
+        rna_seq_data_filename, sample_01_map, drug_signatures,
         drugs_genes, random_distribution_size, disease_name,
         drug_perturbation_time, parallel_computation,
         filter_by_protein_coding, signature_mapper_parameter
@@ -37,9 +37,9 @@ geoRNASeqDichotomicVoomDrugRepurpose$compute(rna_seq_data_filename,
     }
   }
   \item{sample_01_map}{
-    The map has the same length as the number of columns in the \code{rna_data} table.
+    The map has the same length as the number of sample columns in the RNA-Seq data table.
     Each character represents the type of the corresponding column in
-    \code{rna_data} table (i.e., the group):
+    RNA-Seq data table (i.e., the group):
     0 = control sample, 1 =  test sample (altered state), X = excluded sample.
     Instead of using 0 and 1, you can label samples as C (control) and T (test).
     \itemize{
@@ -109,10 +109,10 @@ geoRNASeqDichotomicVoomDrugRepurpose$compute(rna_seq_data_filename,
   \item{signature_mapper_parameter}{
     Parameter used by the class specified in the constructor argument \code{dgeToSignatureMapper}.
     \cr
-    The mapper may use this parameter during the mapping process. If not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
+    The mapper may use this parameter during the mapping process. If \code{dgeToSignatureMapper} is not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
     in this case, \code{signature_mapper_parameter} corresponds to \code{n_most_significant_genes}.
     \itemize{
-      \item Default value: \code{MostSignificantGenesSignatureMapper}.
+      \item Default value: \code{NA} (the value set in the mapper constructor is used).
     }
   }
   \item{dgeToSignatureMapper (constructor argument)}{
@@ -122,9 +122,20 @@ geoRNASeqDichotomicVoomDrugRepurpose$compute(rna_seq_data_filename,
       \item Default value: \code{\link{MostSignificantGenesSignatureMapper}}.
     }
   }
+  \item{drugSignatureLoader (constructor argument)}{
+    Loader for drug signatures provided in the \code{drug_signatures} argument.
+    \cr
+    This class uses the \code{signature_reference} column of the \code{drug_signatures} table to load the drug signature.
+    \cr
+    The \code{signature_reference} field may contain either the signature itself or a reference to it (e.g., a filename).
+    \itemize{
+      \item Type: class derived from \code{\link{DrugSignatureLoaderAbstract}}.
+      \item Default value: Instance of class \code{\link{DrugSignatureLoaderByFilename}}.
+    }
+  }
 }
 \value{
-Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{p.value}, \code{adj.p.value}, \code{disease}, \code{disease_signature_type}, \code{drug_perturbation_time}. The field \code{drug_perturbation_time} is optional.
+Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{p.value}, \code{adj.p.value}, \code{disease} (optional), \code{disease_signature_type}, \code{drug_perturbation_time} (optional).
 }
 \examples{
 rna_seq_data_filename <- "/home/user/rna/GSE92592_raw_counts_GRCh38.p13_NCBI.tsv"
@@ -152,9 +163,9 @@ sample_01_map <- "1X01"
 #
 # GSM1, GSM4 = IPF; GSM3 = control; GSM2 = excluded
 
-drugs <- data.frame(
+drug_signatures <- data.frame(
   name = c("A-23187", "A-443644", "AG-490", "AG-494", "AG-957", "AM-404"),
-  filename = c("A-23187", "A-443644", "AG-490", "AG-494", "AG-957", "AM-404")
+  signature_reference = c("A-23187", "A-443644", "AG-490", "AG-494", "AG-957", "AM-404")
 )
 drugs_genes <- c(780, 7849, 2049, 2101, 8717, 10594, 826, 11224, 6158)
 random_distribution_size <- 10^5
@@ -167,7 +178,7 @@ signature_mapper_parameter <- 150
 drugSignatureLoaderByDrugName <- DrugSignatureLoaderByDrugName$new(drug_dge_dir = "/drug_dges/", t_value_column_name = "t.value_6h")
 geoRNASeqDichotomicVoomDrugRepurpose <- GEORNASeqDichotomicVoomDrugRepurpose$new(drugSignatureLoader = drugSignatureLoaderByDrugName)
 geoRNASeqDichotomicVoomDrugRepurpose$compute(
-        rna_seq_data_filename, sample_01_map, drugs,
+        rna_seq_data_filename, sample_01_map, drug_signatures,
         drugs_genes, random_distribution_size, disease_name,
         drug_perturbation_time, parallel_computation,
         filter_by_protein_coding, signature_mapper_parameter

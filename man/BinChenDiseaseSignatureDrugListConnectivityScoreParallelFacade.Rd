@@ -16,13 +16,13 @@ This class is identical to \code{BinChenDiseaseSignatureDrugListConnectivityScor
 Due to R architecture, it works only on Unix-like systems.
 }
 \usage{
-BinChenDiseaseSignatureDrugListConnectivityScoreParallelFacade$new()
-BinChenDiseaseSignatureDrugListConnectivityScoreParallelFacade$compute(disease_signature, drugs,
-random_distribution_size, disease_name, drug_perturbation_time)
+binChenDiseaseSignatureDrugListConnectivityScoreParallelFacade <- BinChenDiseaseSignatureDrugListConnectivityScoreParallelFacade$new()
+binChenDiseaseSignatureDrugListConnectivityScoreParallelFacade$compute(disease_signature, drug_signatures,
+n_drug_signatures_genes, random_distribution_size, disease_name, disease_signature_type, drug_perturbation_time)
 }
 \arguments{
   \item{disease_signature}{
-    A table containing the disease signature, defined as in \link{Gene-expression-signature}
+    A table containing the disease signature, defined as in \link{Gene-expression-signature}.
     \itemize{
       \item Type: \code{data.frame}.
       \item Columns: \code{gene_id}, \code{estimate}.
@@ -95,7 +95,7 @@ random_distribution_size, disease_name, drug_perturbation_time)
   }
 }
 \value{
-Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{p.value}, \code{adj.p.value}, \code{disease}, \code{disease_signature_type}, \code{drug_perturbation_time}.
+Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{p.value}, \code{adj.p.value}, \code{disease} (optional), \code{disease_signature_type} (optional), \code{drug_perturbation_time} (optional).
 }
 \examples{
 disease_signature <- data.frame(
@@ -103,20 +103,20 @@ disease_signature <- data.frame(
   estimate = c(-9.261609, -10.36986, 8.17305166, 5.60715925, -8.444215, 7.12957687)
 )
 
-drugs <- data.frame(
+drug_signatures <- data.frame(
   name = c("A-23187", "A-443644", "AG-490", "AG-494", "AG-957", "AM-404"),
-  filename = c("A-23187.rds", "A-443644.rds", "AG-490.rds", "AG-494.rds", "AG-957.rds", "AM-404.rds")
+  signature_reference = c("A-23187.rds", "A-443644.rds", "AG-490.rds", "AG-494.rds", "AG-957.rds", "AM-404.rds")
 )
 
 n_drug_signatures_genes <- 10174
 random_distribution_size <- 1e4
 disease_name <- "IPF"
-disease_signature_type <- "MostSignificantGenes"
+disease_signature_type <- "150 MostSignificantGenes"
 drug_perturbation_time <- "6h"
 
 binChenDiseaseSignatureDrugListConnectivityScoreParallelFacade <- BinChenDiseaseSignatureDrugListConnectivityScoreParallelFacade$new()
 binChenDiseaseSignatureDrugListConnectivityScoreParallelFacade$compute(
-  disease_signature, drugs, n_drug_signatures_genes, random_distribution_size,
+  disease_signature, drug_signatures, n_drug_signatures_genes, random_distribution_size,
   disease_name, disease_signature_type, drug_perturbation_time
 )
 # output

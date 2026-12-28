@@ -8,7 +8,7 @@ computes the connectivity score between the disease and the drug DGEs.
 \code{GEORNASeqLMMVoomDrugRepurpose} calculates differential gene expression from RNA-Seq data using a
 Linear Mixed Model, and then computes the connectivity score between the disease DGE and the drug DGEs.
 \cr
-This class composes the class BinChenDiseaseDGEDrugListConnectivityScore and an implementation
+This class composes the class \code{BinChenDiseaseDGEDrugListConnectivityScore} and an implementation
 of \code{GEORNASeqLMMVoomDGEAbstract}.
 \cr
 RNA data must follow a negative binomial distribution, typically data from RNA-Seq-like analyses.
@@ -18,7 +18,7 @@ The input RNA-Seq data and metadata files are sourced from NCBI (\url{https://ww
 \usage{
 geoRNASeqLMMVoomDrugRepurpose <- GEORNASeqLMMVoomDrugRepurpose$new(geoRNASeqLMMVoomDGELmer)
 geoRNASeqLMMVoomDrugRepurpose$compute(
-        rna_seq_metadata, formula, drugs, drugs_genes, random_distribution_size,
+        rna_seq_data_filename, rna_seq_metadata, formula, drug_signatures, drugs_genes, random_distribution_size,
         random_effect_column_names, sample_status_column_name, disease_name,
         drug_perturbation_time, parallel_computation, filter_by_protein_coding,
         signature_mapper_parameter
@@ -42,7 +42,7 @@ geoRNASeqLMMVoomDrugRepurpose$compute(
   }
   \item{rna_seq_metadata}{
     RNA-Seq metadata table associated with the RNA-Seq data table.\cr
-    The metadata contains the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
+    The metadata contain the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
     For each RNA-Seq sample column in the RNA-Seq data table, there must be a corresponding row in the \code{rna_seq_metadata} table.\cr
     One column of \code{rna_seq_metadata} must be named \code{"sample_id"} and must contain the sample IDs of the RNA-Seq experiments.
     This column is used to filter \code{rna_seq_data}: \code{rna_seq_data <- rna_seq_data[, rna_seq_metadata$sample_id]}.\cr
@@ -90,14 +90,14 @@ geoRNASeqLMMVoomDrugRepurpose$compute(
       \item Default value: \code{10^5}.
     }
   }
-  \item{random_effect_column_name}{
+  \item{random_effect_column_names}{
     This argument specifies the name of the random effect column used to filter out low-level grouping variables.
     \itemize{
       \item Type: \code{character}.
     }
   }
   \item{sample_status_column_name}{
-    This argument specifies the name of the samples status column used to filter out non-significant genes.
+    This argument specifies the name of the sample status column used to filter out non-significant genes.
     \cr
     See \code{\link{LowCountsGeneFilter}} for more information.
     \itemize{
@@ -141,10 +141,10 @@ geoRNASeqLMMVoomDrugRepurpose$compute(
   \item{signature_mapper_parameter}{
     Parameter used by the class specified in the constructor argument \code{dgeToSignatureMapper}.
     \cr
-    The mapper may use this parameter during the mapping process. If not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
+    The mapper may use this parameter during the mapping process. If \code{dgeToSignatureMapper} is not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
     in this case, \code{signature_mapper_parameter} corresponds to \code{n_most_significant_genes}.
     \itemize{
-      \item Default value: \code{MostSignificantGenesSignatureMapper}.
+      \item Default value: \code{NA} (the value set in the mapper constructor is used).
     }
   }
   \item{geoRNASeqLMMVoomDGE (constructor argument)}{
@@ -174,7 +174,7 @@ geoRNASeqLMMVoomDrugRepurpose$compute(
   }
 }
 \value{
-Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{p.value}, \code{adj.p.value}, \code{disease}, \code{disease_signature_type}, \code{drug_perturbation_time}. The field \code{drug_perturbation_time} is optional.
+Data frame. Columns: \code{drug}, \code{connectivity_score}, \code{p.value}, \code{adj.p.value}, \code{disease} (optional), \code{disease_signature_type}, \code{drug_perturbation_time} (optional).
 }
 \examples{
 rna_seq_data_filename <- "/home/user/rna/GSE153960_raw_counts_GRCh38.p13_NCBI.tsv.gz"
@@ -206,9 +206,9 @@ rna_seq_data_filename <- "/home/user/rna/GSE153960_raw_counts_GRCh38.p13_NCBI.ts
 
 formula <- ~tissue_status + (1 | tissue)
 
-drugs <- data.frame(
+drug_signatures <- data.frame(
   name = c("A-23187", "A-443644", "AG-490", "AG-494", "AG-957", "AM-404"),
-  filename = c("/drug_dges/A-23187.Rds", "/drug_dges/A-443644.Rds", "AG-490.Rds",
+  signature_reference = c("/drug_dges/A-23187.Rds", "/drug_dges/A-443644.Rds", "/drug_dges/AG-490.Rds",
   "/drug_dges/AG-494.Rds", "/drug_dges/AG-957.Rds", "/drug_dges/AM-404.Rds")
 )
 drugs_genes <- c(780, 7849, 2049, 2101, 8717, 10594, 826, 11224, 6158)
@@ -224,7 +224,7 @@ signature_mapper_parameter <- 150
 geoRNASeqLMMVoomDGELmer <- GEORNASeqLMMVoomDGELmer$new()
 geoRNASeqLMMVoomDrugRepurpose <- GEORNASeqLMMVoomDrugRepurpose$new(geoRNASeqLMMVoomDGELmer)
 geoRNASeqLMMVoomDrugRepurpose$compute(rna_seq_data_filename,
-        rna_seq_metadata, formula, drugs, drugs_genes, random_distribution_size,
+        rna_seq_metadata, formula, drug_signatures, drugs_genes, random_distribution_size,
         random_effect_column_names, sample_status_column_name, disease_name,
         drug_perturbation_time, parallel_computation, filter_by_protein_coding,
         signature_mapper_parameter
@@ -233,10 +233,10 @@ geoRNASeqLMMVoomDrugRepurpose$compute(rna_seq_data_filename,
 # output
 # drug         connectivity_score   p.value                 adj.p.value             disease    disease_signature_type     drug_perturbation_time
 # ----------------------------------------------------------------------------------------------------------------------------------------------
-# A-23187      0.334653             0.1880556               0.2883341               ALS        4 MostSignificantGenes     6h
-# A-443644     0.4163465            0.1994708               0.2791108               ALS        4 MostSignificantGenes     6h
-# AG-490       0.4176343            0.38551284              0.45781284              ALS        4 MostSignificantGenes     6h
-# AG-494      -0.253463             0.28081845              0.39761845              ALS        4 MostSignificantGenes     6h
-# AG-957       0.5536333            0.479470                0.553470                ALS        4 MostSignificantGenes     6h
-# AM-404      -0.524245             0.18694856              0.20896345              ALS        4 MostSignificantGenes     6h
+# A-23187      0.334653             0.1880556               0.2883341               ALS        150 MostSignificantGenes   6h
+# A-443644     0.4163465            0.1994708               0.2791108               ALS        150 MostSignificantGenes   6h
+# AG-490       0.4176343            0.38551284              0.45781284              ALS        150 MostSignificantGenes   6h
+# AG-494      -0.253463             0.28081845              0.39761845              ALS        150 MostSignificantGenes   6h
+# AG-957       0.5536333            0.479470                0.553470                ALS        150 MostSignificantGenes   6h
+# AM-404      -0.524245             0.18694856              0.20896345              ALS        150 MostSignificantGenes   6h
 }

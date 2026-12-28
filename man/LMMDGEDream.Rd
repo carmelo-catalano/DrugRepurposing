@@ -6,14 +6,14 @@ Derived class of \code{\link{LMMDGEAbstract}}.
 \cr
 Computes differential gene expression analysis using the Linear Mixed Model (LMM).
 \cr
-The LMM computation is performed using the \code{dream} function library \code{variancePartition}.
+The LMM computation is performed using the \code{dream} function (library \code{variancePartition}).
 \cr
 The input consists of two groups of RNA data analysis from tissues under different conditions: control/altered state.
 For example, a disease-affected group and a control group.
 \cr
 Unlike the dichotomous case, where groups are divided only into "control/altered state", additional conditions exist under which the experiments were conducted.
 For instance, multiple RNA plates were used, or tissues originated from different parts of the body.
-RNA data must follow "normal distribution", which is typical for RNA microarray analysis.
+RNA data must follow the "normal distribution", which is typical for RNA microarray analysis.
 \cr
 For RNA data following a "negative binomial distribution", refer to \code{\link{LMMVoomDGEDream}}, \code{\link{LMMVoomDGEJulia}}, or \code{\link{LMMVoomDGELmer}}.
 }
@@ -23,13 +23,13 @@ lmmDGEDream$compute(rna_data, rna_metadata, formula, filter_by_protein_coding)
 }
 \arguments{
   \item{apply_EBayes (constructor argument)}{
-    If \code{apply_EBayes} is TRUE, empirical Bayes shrinkage is applied after the dream computation.
+    If \code{apply_EBayes} is \code{TRUE}, empirical Bayes shrinkage is applied after the dream computation.
     \itemize{
       \item Type: \code{boolean}.
       \item Default value: \code{FALSE}.
     }
   }
-  For the arguments of the compute function, see \code{LMMDGEAbstract}
+  For the arguments of the compute function, see \code{LMMDGEAbstract}.
 }
 \value{
 Data frame. Columns: \code{DE_log2_FC}, \code{std.error}, \code{t.value}, \code{p.value}, \code{adj.p.value}.
@@ -95,14 +95,14 @@ lmmDGEDream <- LMMDGEDream$new()
 lmmDGEDream$compute(rna_data, rna_metadata, formula, filter_by_protein_coding)
 
 # output
-# gene_id   DE_log2_FC   std.error   t.value      p.value       adj.p.value
-# -------------------------------------------------------------------------
-# 1         -3.173187    1.950159    -1.627142    0.10374557    0.1264301
-# 10        -3.232872    1.939666    -1.666716    0.09560943    0.1264301
-# 11        -3.443194    1.927671    -1.786194    0.07410504    0.1264301
-# 12        -3.145522    1.938341    -1.622791    0.10467288    0.1264301
-# 13        -3.725951    1.934324    -1.926229    0.05411059    0.1264301
-# 2         -3.079574    1.930092    -1.595558    0.11062637    0.1264301
-# 3         -2.850277    1.949989    -1.461689    0.14386514    0.1438651
-# 9         -3.551305    1.950814    -1.820422    0.06873151    0.1264301
+# gene_id   DE_log2_FC   std.error   t.value     p.value      adj.p.value
+# -----------------------------------------------------------------------
+# 1         -3.173187    2.013820    -1.575706   0.18905628   0.2160643
+# 10        -3.232872    1.645424    -1.964765   0.12010419   0.2104949
+# 11        -3.443194    1.238714    -2.779651   0.04955837   0.2104949
+# 12        -3.145522    1.166987    -2.695421   0.05374282   0.2104949
+# 13        -3.725951    1.974138    -1.887381   0.13155929   0.2104949
+# 2         -3.079574    1.451940    -2.121007   0.10079977   0.2104949
+# 3         -2.850277    1.724491    -1.652822   0.17253698   0.2160643
+# 9         -3.551305    2.866162    -1.239045   0.28203099   0.2820310
 }

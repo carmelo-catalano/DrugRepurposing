@@ -2,11 +2,11 @@
 \alias{BinChenCMapScoreByDrugDGEWithPValue}
 \title{Compute Connectivity Score and P-Value Between Disease and Drug}
 \description{
-Same as \code{link{BinChenCMapScoreByDrugDGE}}, except for the computation of the p-value.
+Same as \code{\link{BinChenCMapScoreByDrugDGE}}, except for the computation of the p-value.
 }
 \usage{
-BinChenCMapScoreByDrugDGEWithPValue$new()
-BinChenCMapScoreByDrugDGEWithPValue$compute(
+binChenCMapScoreByDrugDGEWithPValue <- BinChenCMapScoreByDrugDGEWithPValue$new()
+binChenCMapScoreByDrugDGEWithPValue$compute(
     disease_signature_down_regulated_genes,
     disease_signature_up_regulated_genes, drug_signature,
     random_connectivity_score_distribution

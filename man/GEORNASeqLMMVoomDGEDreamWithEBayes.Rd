@@ -7,7 +7,7 @@
     Computes the Voom Linear Mixed Model (LMM) differential gene expression (DGE) analysis using the
     \code{dream} function from the \code{variancePartition} package.
     \cr
-    After the \code{dream} computation is completed "Empirical Bayes Statistics for Differential Expression"
+    After the \code{dream} computation is completed, "Empirical Bayes Statistics for Differential Expression"
     are applied (\code{variancePartition::eBayes}).
     \cr
     The input consists of two groups of RNA-Seq data from tissues under different conditions:

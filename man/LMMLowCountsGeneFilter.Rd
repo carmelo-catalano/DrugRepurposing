@@ -4,15 +4,15 @@
 \description{
 Typically, this filter is used for RNA-Seq data.
 \cr
-This class applies two filter:
-1) Filters out non-significant genes by keeping those with at least \code{counts_threshold} counts greater than the specified threshold, where \code{counts_threshold} equals the size of the smallest group.
+This class applies two filters:
+1) Filters out non-significant genes by keeping those with a count greater than or equal to \code{counts_threshold} in at least N samples, where N is the size of the smallest group.
 \cr
 The filtering formula is:
 \cr
 \code{keep <- rowSums(rna_data >= counts_threshold) >= min(table(sample_statuses))}.
 \cr
 2)
-Filters out samples associated with grouping variables that has fewer levels than the
+Filters out the samples that belong to levels of the grouping variable with fewer samples than the
 specified threshold. Please note that this class currently supports only one random effect.
 \cr
 The filters are applied through the classes \code{LowCountsGeneFilter} and \code{LMMGeneFilterByLowLevelRandomEffects}.
@@ -37,7 +37,7 @@ lmmLowCountsGeneFilter$filter(rna_data, rna_metadata, random_effect_column_name,
   }
   \item{rna_metadata}{
     RNA metadata table associated with the RNA data table.\cr
-    The metadata contains the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
+    The metadata contain the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
     For each RNA sample column in the RNA data table, there must be a corresponding row in the \code{rna_metadata} table.\cr
     One column of \code{rna_metadata} must be named \code{"sample_id"} and must contain the sample IDs of the RNA experiments.
     This column is used to filter \code{rna_data}: \code{rna_data <- rna_data[, rna_metadata$sample_id]}.\cr
@@ -53,12 +53,11 @@ lmmLowCountsGeneFilter$filter(rna_data, rna_metadata, random_effect_column_name,
     }
   }
   \item{sample_status_column_name}{
-    This argument specifies the name of the samples status column used to filter out non-significant genes.
+    This argument specifies the name of the sample status column used to filter out non-significant genes.
     \cr
     See \code{\link{LowCountsGeneFilter}} for more information.
     \itemize{
       \item Type: \code{character}.
-      \item Default value: \code{"sample_status"}
     }
   }
   \item{counts_threshold (constructor argument)}{
@@ -68,8 +67,8 @@ lmmLowCountsGeneFilter$filter(rna_data, rna_metadata, random_effect_column_name,
       \item Default value: \code{10}.
     }
   }
-  \item{random_effects_level_threshold (constructor parameter)}{
-    This argument specifies the minimum threshold for the number of levels in the grouping variable.
+  \item{random_effects_level_threshold (constructor argument)}{
+    This argument specifies the minimum number of samples for each level of the grouping variable.
     \itemize{
       \item Type: \code{integer}.
       \item Default value: \code{5}.
@@ -77,7 +76,7 @@ lmmLowCountsGeneFilter$filter(rna_data, rna_metadata, random_effect_column_name,
   }
 }
 \value{
-A filtered data frame. Rows correspond to genes passing the counts threshold filtering.
+List containing two items: \code{rna_data} (matrix with the genes and samples that pass the filters) and \code{rna_metadata} (data frame with the metadata of the remaining samples).
 }
 \examples{
 counts_threshold <- 11
@@ -111,6 +110,6 @@ random_effects_level_threshold <- 5
 random_effect_column_name <- "tissue"
 sample_status_column_name <- "tissue_status"
 
-lmmLowCountsGeneFilter <- LowCountsGeneFilter$new(counts_threshold, random_effects_level_threshold)
+lmmLowCountsGeneFilter <- LMMLowCountsGeneFilter$new(counts_threshold, random_effects_level_threshold)
 lmmLowCountsGeneFilter$filter(rna_data, rna_metadata, random_effect_column_name, sample_status_column_name)
 }

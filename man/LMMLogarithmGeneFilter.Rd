@@ -4,7 +4,7 @@
 \description{
 Typically, this filter is used for RNA data coming from microarray experiments.
 \cr
-This classes applies two filters:
+This class applies two filters:
 1)
 Filters out non-significant genes based on a logarithmic threshold.
 \cr
@@ -15,7 +15,7 @@ The filtering formula is:
 Input values must be greater than or equal to 0.
 \cr
 2)
-Filters out samples associated with grouping variables that has fewer levels than the
+Filters out the samples that belong to levels of the grouping variable with fewer samples than the
 specified threshold. Please note that this class currently supports only one random effect.
 \cr
 The filters are applied through the classes \code{LogarithmGeneFilter} and \code{LMMGeneFilterByLowLevelRandomEffects}.
@@ -39,7 +39,7 @@ logarithmGeneFilter$filter(rna_data, rna_metadata, random_effect_column_name, sa
   }
   \item{rna_metadata}{
     RNA metadata table associated with the RNA data table.\cr
-    The metadata contains the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
+    The metadata contain the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
     For each RNA sample column in the RNA data table, there must be a corresponding row in the \code{rna_metadata} table.\cr
     One column of \code{rna_metadata} must be named \code{"sample_id"} and must contain the sample IDs of the RNA experiments.
     This column is used to filter \code{rna_data}: \code{rna_data <- rna_data[, rna_metadata$sample_id]}.\cr
@@ -67,8 +67,8 @@ logarithmGeneFilter$filter(rna_data, rna_metadata, random_effect_column_name, sa
       \item Default value: \code{1.5}.
     }
   }
-  \item{random_effects_level_threshold (constructor parameter)}{
-    This argument specifies the minimum threshold for the number of levels in the grouping variable.
+  \item{random_effects_level_threshold (constructor argument)}{
+    This argument specifies the minimum number of samples for each level of the grouping variable.
     \itemize{
       \item Type: \code{integer}.
       \item Default value: \code{5}.
@@ -76,7 +76,7 @@ logarithmGeneFilter$filter(rna_data, rna_metadata, random_effect_column_name, sa
   }
 }
 \value{
-A filtered data frame. Rows correspond to genes passing the logarithmic threshold filtering.
+List containing two items: \code{rna_data} (matrix with the genes and samples that pass the filters) and \code{rna_metadata} (data frame with the metadata of the remaining samples).
 }
 \examples{
 logarithm_threshold <- 3

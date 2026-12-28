@@ -1,8 +1,8 @@
 \name{LINCSRDSDataLoader}
 \alias{LINCSRDSDataLoader}
-\title{Loads LINCS gene expression level from RDS file}
+\title{Loads LINCS gene expression level from an RDS file}
 \description{
-Loads \link{LINCS} gene expression level from RDS file. The Rds file is the output of \code{\link{LINCSExport}}.
+Loads \link{LINCS} gene expression level from an RDS file. The Rds file is the output of \code{\link{LINCSExport}}.
 }
 \usage{
 lincs_splitted_level3_dir <- "/home/user/lincs_data"
@@ -23,7 +23,7 @@ result <- lincsRDSDataLoader$load(gene_id, metadata)
     }
   }
   \item{lincs_splitted_level3_dir (constructor argument)}{
-    Folder containing the RDS files exported from LINCS archive.
+    Folder containing the RDS files exported from the LINCS archive.
     Each file contains RNA data for a specific gene_id, and its name corresponds to the gene_id.
     \itemize{
       \item Type: \code{character}.

@@ -34,9 +34,9 @@ geoRNASeqDichotomicVoomDGE$compute(
     }
   }
   \item{sample_01_map}{
-    The map has the same length as the number of columns in the \code{rna_data} table.
+    The map has the same length as the number of sample columns in the RNA-Seq data table.
     Each character represents the type of the corresponding column in
-    \code{rna_data} table (i.e., the group):
+    RNA-Seq data table (i.e., the group):
     0 = control sample, 1 =  test sample (altered state), X = excluded sample.
     Instead of using 0 and 1, you can label samples as C (control) and T (test).
     \itemize{

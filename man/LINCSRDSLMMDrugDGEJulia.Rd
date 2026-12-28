@@ -7,7 +7,7 @@ Computes Differential Gene Expression (\link{DGE}) for a specified gene list and
 For each gene and perturbation time, an output file (Rds format) is generated containing the DGE computed between
  the gene and the drugs at that specific perturbation time.
 \cr
-The output file is named according to the following schema: "geneID"_"drug_perturbation_time".Rds.
+The output file is named according to the following schema: "geneID"_"drug_perturbation_time"h.Rds.
 \cr
 The data are loaded from the LINCS archive GSE92742_Broad_LINCS_Level3_INF_mlr12k_n1319138x12328.gctx.
 The associated metadata (extracted from GSE92742_Broad_LINCS_inst_info.txt) are loaded using
@@ -45,7 +45,7 @@ lincsRDSLMMDrugDGEJulia$compute(drug_perturbation_times, gene_list, drugs_filter
     }
   }
   \item{lincs_splitted_level3_dir (constructor argument)}{
-    Folder containing the RDS files exported from LINCS archive.
+    Folder containing the RDS files exported from the LINCS archive.
     Each file contains RNA data for a specific gene_id, and its name corresponds to the gene_id.
     \itemize{
       \item Type: \code{character}.
@@ -58,7 +58,7 @@ lincsRDSLMMDrugDGEJulia$compute(drug_perturbation_times, gene_list, drugs_filter
     }
   }
   \item{BLAS_num_threads (constructor argument)}{
-    Threads number for parallel computation through \code{Julia} \code{LinearAlgebra.BLAS} module.
+    Number of threads for parallel computation through \code{Julia} \code{LinearAlgebra.BLAS} module.
     \itemize{
       \item Type: \code{integer}.
       \item Default value: \code{processorCores$getJuliaCores()}.
@@ -73,7 +73,7 @@ lincsRDSLMMDrugDGEJulia$compute(drug_perturbation_times, gene_list, drugs_filter
   }
 }
 \value{
-Set of data frame saved as Rds files.
+Set of data frames saved as Rds files.
 Columns: \code{drug, gene_id, DE_log2_FC, std.error, t.value, p.value, adj.p.value}.
 }
 \examples{
@@ -81,9 +81,9 @@ drug_perturbation_times <- "6"
 gene_list <- "780"
 drugs_filter <- c("AM-251", "AM-404", "AM-580", "aminoglutethimide", "aminopurvalanol-a")
 lincs_splitted_level3_dir <- "/home/user/lincs"
-output_DGE_dir <- "home/user/dge"
+output_DGE_dir <- "/home/user/dge"
 BLAS_num_threads <- 5
-skip_already_computed_genes <- T
+skip_already_computed_genes <- TRUE
 lincsRDSLMMDrugDGEJulia <- LINCSRDSLMMDrugDGEJulia$new(lincs_splitted_level3_dir, output_DGE_dir, BLAS_num_threads, skip_already_computed_genes)
 lincsRDSLMMDrugDGEJulia$compute(drug_perturbation_times, gene_list, drugs_filter)
 

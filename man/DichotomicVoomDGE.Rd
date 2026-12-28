@@ -14,7 +14,7 @@ Derived class of \code{DichotomicDGEAbstract}.
 }
 \usage{
 dichotomicVoomDGE <- DichotomicVoomDGE$new()
-dichotomicVoomDGE$compute(rna_data, sample_01_map, filter_by_protein_coding)
+dichotomicVoomDGE$compute(rna_seq, sample_01_map, filter_by_protein_coding)
 }
 \arguments{
   \item{rna_seq}{
@@ -28,9 +28,9 @@ dichotomicVoomDGE$compute(rna_data, sample_01_map, filter_by_protein_coding)
     }
   }
   \item{sample_01_map}{
-    The map has the same length as the number of columns in the \code{rna_data} table.
+    The map has the same length as the number of columns in the \code{rna_seq} table.
     Each character represents the type of the corresponding column in
-    \code{rna_data} table (i.e., the group):
+    \code{rna_seq} table (i.e., the group):
     0 = control sample, 1 =  test sample (altered state), X = excluded sample.
     Instead of using 0 and 1, you can label samples as C (control) and T (test).
     \itemize{
@@ -91,14 +91,14 @@ dichotomicVoomDGE <- DichotomicVoomDGE$new()
 dichotomicVoomDGE$compute(rna_seq, sample_01_map, filter_by_protein_coding)
 
 # Output:
-# gene_id  DE_log2_FC    std.error     t.value       p.value     adj.p.value
-# --------------------------------------------------------------------------
-# 1        -14.468.569   0.26210106    -5.520.225    5,60E+02    1,12E+03
-# 10       -0.6876448    0.25642630    -2.681.647    2,79E+04    3,18E+04
-# 11       -14.106.530   0.06931947    -20.350.026   3,55E-02    2,84E-01
-# 12       -13.780.645   0.29686726    -4.642.022    1,66E+03    2,66E+03
-# 13       0.4928160     0.31559626    1.561.539     1,57E+05    1,57E+05
-# 2        -11.863.750   0.11560740    -10.262.103   6,99E+00    2,80E+01
-# 3        -14.128.238   0.24532569    -5.758.972    4,25E+02    1,12E+03
-# 9        10.124.515    0.36336856    2.786.294     2,37E+04    3,16E+04
+# gene_id   DE_log2_FC   std.error    t.value      p.value        adj.p.value
+# ----------------------------------------------------------------------------
+# 1         -1.4468569   0.26210106   -5.520225    5.602332e-04   1.120466e-03
+# 10        -0.6876448   0.25642630   -2.681647    2.785483e-02   3.183409e-02
+# 11        -1.4106530   0.06931947   -20.350026   3.554502e-08   2.843602e-07
+# 12        -1.3780645   0.29686726   -4.642022    1.661832e-03   2.658932e-03
+# 13        0.4928160    0.31559626   1.561539     1.570205e-01   1.570205e-01
+# 2         -1.1863750   0.11560740   -10.262103   6.994914e-06   2.797966e-05
+# 3         -1.4128238   0.24532569   -5.758972    4.246087e-04   1.120466e-03
+# 9         1.0124515    0.36336856   2.786294     2.369338e-02   3.159117e-02
 }

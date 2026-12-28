@@ -7,7 +7,7 @@ These data and metadata must be suitable for Linear Mixed Model (LMM) analysis.
 }
 \usage{
 geoRNASeqLMMDataMetadataLoader <- GEORNASeqLMMDataMetadataLoader$new()
-geoRNASeqLMMDataMetadataLoader$load(rna_seq_data_filename, rna_seq_metadata_filename, sample_status_column_name, sample_statuses_to_be_tested, sample_statuses_map, sample_id_column_name, additional_columns)
+geoRNASeqLMMDataMetadataLoader$load(rna_seq_data_filename, rna_seq_metadata_filename, random_effect_column_names, sample_status_column_name, sample_statuses_to_be_tested, sample_statuses_map, sample_id_column_name, additional_columns)
 }
 \arguments{
   \item{rna_seq_data_filename}{
@@ -32,14 +32,14 @@ geoRNASeqLMMDataMetadataLoader$load(rna_seq_data_filename, rna_seq_metadata_file
     (assuming the sample ID column is named "sample_id")
     \code{rna_seq_data <- rna_seq_data[, rna_seq_metadata$sample_id]}
     \cr
-    The metadata contains the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
+    The metadata contain the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
     \cr
-    This package has been tested on Illumina RNA-Seq data downloaded from url{https://www.ncbi.nlm.nih.gov/}.
+    This package has been tested on Illumina RNA-Seq data downloaded from \url{https://www.ncbi.nlm.nih.gov/}.
     \itemize{
       \item Type: \code{character}.
     }
   }
-  \item{random_effect_column_name}{
+  \item{random_effect_column_names}{
     This argument specifies the name of the random effect column used to filter out low-level grouping variables.
     \itemize{
       \item Type: \code{character}.
@@ -64,7 +64,9 @@ geoRNASeqLMMDataMetadataLoader$load(rna_seq_data_filename, rna_seq_metadata_file
     Vector specifying the type (Control or Disease) for each element in \code{sample_statuses_to_be_tested}.
     The “Control” status must be the first element of \code{sample_statuses_map}, and \code{sample_statuses_to_be_tested} must be ordered accordingly.
     \cr
-    Example: for the vector in the example \code{sample_statuses_to_be_tested}, the map could be c("Control","ALS","ALS").
+    Example: for the vector in the example \code{sample_statuses_to_be_tested}, the map could be c("Control", "ALS", "ALS_and_other").
+    \cr
+    The elements must be distinct, because they are used as factor levels.
     \itemize{
       \item Type: \code{vector}.
     }
@@ -97,7 +99,7 @@ geoRNASeqLMMDataMetadataLoader$load(rna_seq_data_filename, rna_seq_metadata_file
 \value{
 List containing two items:
 \cr
-1) \code{rna_seq_metadata}:\cr
+1) \code{metadata}:\cr
 Data frame containing data extracted from the file \code{rna_seq_metadata_filename}.
 \cr
 The data frame includes the columns \code{"sample_id"}, \code{sample_status_column_name}, and \code{additional_columns}.
@@ -107,8 +109,8 @@ The data frame includes the columns \code{"sample_id"}, \code{sample_status_colu
 \code{sample_status_column_name} is a factor, with the “Control” status as the first level.
 \cr
 \cr
-2) \code{rna_seq_data}:\cr
-Matrix containing RNA-Seq analysis data. It corresponds to the content of the file \code{rna_seq_data_filename}, except that rows and columns may be filtered, and the first column of \code{rna_seq_data_filename} is used as column names.
+2) \code{data}:\cr
+Matrix containing RNA-Seq analysis data. It corresponds to the content of the file \code{rna_seq_data_filename}, except that rows and columns may be filtered, and the first column of \code{rna_seq_data_filename} is used as row names.
 }
 \examples{
 # rna_seq file content example:
@@ -143,16 +145,20 @@ Matrix containing RNA-Seq analysis data. It corresponds to the content of the fi
 
 rna_seq_data_filename <- "GSE153960_raw_counts_GRCh38.p13_NCBI_first_50.tsv"
 rna_seq_metadata_filename <- "gse153960_metadata.csv"
+random_effect_column_names <- "tissue"
 sample_status_column_name <- "tissue_status"
 sample_statuses_to_be_tested <- c("Non-Neurological Control", "ALS Spectrum MND", "ALS Spectrum MND, Other Neurological Disorders")
-sample_statuses_map <- c("Control", "ALS", "ALS")
+sample_statuses_map <- c("Control", "ALS", "ALS_and_other")
 sample_id_column_name <- "accession"
 additional_columns <- "tissue"
 
-geoRNASeqLMMDataMetadataLoader <- GEORNASeqLMMDataMetadataLoader$new()
-rna_seq_metadata <- geoRNASeqLMMDataMetadataLoader$load(
+# In this example, we have limited data, so the random-effects filter is disabled.
+lmmGeneFilter <- LMMLowCountsGeneFilter$new(random_effects_level_threshold = 0)
+geoRNASeqLMMDataMetadataLoader <- GEORNASeqLMMDataMetadataLoader$new(lmmGeneFilter)
+rna_seq_data_metadata <- geoRNASeqLMMDataMetadataLoader$load(
     rna_seq_data_filename,
     rna_seq_metadata_filename,
+    random_effect_column_names,
     sample_status_column_name,
     sample_statuses_to_be_tested,
     sample_statuses_map,
@@ -161,18 +167,18 @@ rna_seq_metadata <- geoRNASeqLMMDataMetadataLoader$load(
 )
 # output
 
-# rna_seq_metadata
-# sample_id   tissue               tissue_status
+# rna_seq_data_metadata$metadata
+# sample_id   tissue_status   tissue
 # ----------------------------------------------
-# GSM1        Cerebellum           ALS
-# GSM2        Cerebellum           ALS
-# GSM3        Cortex Sensory       ALS
-# GSM4        Cortex Frontal       Control
-# GSM5        Cortex Sensory       Control
-# GSM6        Cortex Frontal       ALS
-# GSM7        Cerebellum           ALS
+# GSM1        ALS             Cerebellum
+# GSM2        ALS_and_other   Cerebellum
+# GSM3        ALS             Cortex Sensory
+# GSM4        Control         Cortex Frontal
+# GSM5        Control         Cortex Sensory
+# GSM6        ALS             Cortex Frontal
+# GSM7        ALS_and_other   Cerebellum
 
-# rna_seq_data
+# rna_seq_data_metadata$data
 #           GSM1   GSM2   GSM3   GSM4   GSM5   GSM6   GSM7
 # --------------------------------------------------------
 #  1        817    480    513    497    105    123    455

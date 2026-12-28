@@ -7,7 +7,7 @@ Computes Differential Gene Expression (\link{DGE}) for a specified gene list and
 For each gene and perturbation time, an output file (Rds format) is generated containing the DGE computed between
  the gene and the drugs at that specific perturbation time.
 \cr
-The output file is named according to the following schema: "geneID"_"drug_perturbation_time".Rds.
+The output file is named according to the following schema: "geneID"_"drug_perturbation_time"h.Rds.
 \cr
 The data are loaded from the LINCS archive GSE92742_Broad_LINCS_Level3_INF_mlr12k_n1319138x12328.gctx.
 The associated metadata (extracted from GSE92742_Broad_LINCS_inst_info.txt) are loaded using

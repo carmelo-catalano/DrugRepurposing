@@ -3,7 +3,7 @@
 \title{Reorganize gene-wise DGEs into drug-wise DGEs}
 \description{
 Differential gene expression (\link{DGE}) analysis using linear mixed models (LMM) is sometimes performed gene-by-gene across different conditions.
-In this case, a function like \code{LMMDGEByGene$compute} returns the DGE analysis for a single gene across different conditions, meaning the output is grouped by gene.
+In this case, a function like \code{LINCSLMMDGEByGene$compute} returns the DGE analysis for a single gene across different conditions, meaning the output is grouped by gene.
 \cr
 When analyzing the LINCS database, DGE is not calculated from the entire sequencing of a drug's effect but rather by examining the effect of all drugs on a single gene.
 \cr
@@ -13,8 +13,8 @@ To calculate the connectivity score, the DGE for each gene relative to the drug 
 }
 \usage{
 dgeMergeByGene <- DGEMergeByGene$new()
-dgeMergeByGene$compute(
-  gene_list, drug_list, input_dge_dir, output_drugs_dge_dir, drug_field_name, gene_dge_filename_pattern
+dgeMergeByGene$merge(
+  gene_list, drug_list, input_dge_dir, output_drugs_dge_dir, drug_field_name, dge_filename_pattern
 )
 }
 \arguments{
@@ -48,7 +48,7 @@ dgeMergeByGene$compute(
       \item Type: \code{character}.
     }
   }
-  \item{gene_dge_filename_pattern}{
+  \item{dge_filename_pattern}{
     The filename pattern of the gene DGE.
     \itemize{
       \item Type: \code{character}.
@@ -67,11 +67,11 @@ drug_list <- c("3-matida", "AG-592", "AG-957")
 input_dge_dir <- "/home/user/gene_dges"
 output_drugs_dge_dir <- "/home/user/drug_dges"
 drug_field_name <- "drug"
-gene_dge_filename_pattern <- "#id.Rds"
+dge_filename_pattern <- "#id.Rds"
 
 dgeMergeByGene <- DGEMergeByGene$new()
-dgeMergeByGene$compute(
-  gene_list, drug_list, input_dge_dir, output_drugs_dge_dir, drug_field_name, gene_dge_filename_pattern
+dgeMergeByGene$merge(
+  gene_list, drug_list, input_dge_dir, output_drugs_dge_dir, drug_field_name, dge_filename_pattern
 )
 # output
 # drug      gene_id    DE_log2_FC    std.error    t.value     p.value     adj.p.value

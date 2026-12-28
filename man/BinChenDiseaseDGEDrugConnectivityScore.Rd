@@ -42,19 +42,19 @@ binChenDiseaseDGEDrugConnectivityScore$compute(
     }
   }
   \item{compute_p_value}{
-    If true, the function computes the connectivity score p-value.
+    If \code{TRUE}, the function also computes the connectivity score p-value.
     \itemize{
       \item Type: \code{boolean}.
-      \item Default value: F.
+      \item Default value: \code{TRUE}.
     }
   }
   \item{signature_mapper_parameter}{
     Parameter used by the class specified in the constructor argument \code{dgeToSignatureMapper}.
     \cr
-    The mapper may use this parameter during the mapping process. If not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
+    The mapper may use this parameter during the mapping process. If \code{dgeToSignatureMapper} is not specified, the default mapper is \code{\link{MostSignificantGenesSignatureMapper}};
     in this case, \code{signature_mapper_parameter} corresponds to \code{n_most_significant_genes}.
     \itemize{
-      \item Default value: \code{MostSignificantGenesSignatureMapper}.
+      \item Default value: \code{NA} (the value set in the mapper constructor is used).
     }
   }
   \item{dgeToSignatureMapper (constructor argument)}{
@@ -70,12 +70,13 @@ binChenDiseaseDGEDrugConnectivityScore$compute(
     If true, enables parallel computation (Unix-like systems only).
     \itemize{
       \item Type: \code{boolean}.
-      \item Default value: F.
+      \item Default value: \code{FALSE}.
     }
   }
 }
 \value{
-Two-element vector: connectivity score, p-value.
+If \code{compute_p_value = TRUE}, a two-element vector: connectivity score, p-value.
+Otherwise, only the connectivity score.
 }
 \examples{
 disease_dge <- data.frame(
@@ -94,7 +95,7 @@ compute_p_value <- TRUE
 signature_mapper_parameter <- 4
 
 binChenDiseaseDGEDrugConnectivityScore <- BinChenDiseaseDGEDrugConnectivityScore$new()
-result<-binChenDiseaseDGEDrugConnectivityScore$compute(
+result <- binChenDiseaseDGEDrugConnectivityScore$compute(
   disease_dge, drug_dge, drug_dge_t_value_column_name,
   random_distribution_size, compute_p_value, signature_mapper_parameter
 )

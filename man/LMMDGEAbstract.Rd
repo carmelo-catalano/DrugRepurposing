@@ -12,7 +12,7 @@ LMMDGEImpl <- R6Class(
   "LMMDGEImpl",
   inherit = LMMDGEAbstract,
   public = list(
-    compute = function(rna_data, rna_metadata, formula, filter_by_protein_coding = F) {
+    compute = function(rna_data, rna_metadata, formula, filter_by_protein_coding) {
       # do something
     }
   )
@@ -31,10 +31,9 @@ LMMDGEImpl <- R6Class(
   }
   \item{rna_metadata}{
     RNA metadata table associated with the RNA data table.\cr
-    The metadata contains the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
+    The metadata contain the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
     For each RNA sample column in the RNA data table, there must be a corresponding row in the \code{rna_metadata} table.\cr
-    One column of \code{rna_metadata} must be named \code{"sample_id"} and must contain the sample IDs of the RNA experiments.
-    This column is used to filter \code{rna_data}: \code{rna_data <- rna_data[, rna_metadata$sample_id]}.\cr
+    The rows of \code{rna_metadata} must be in the same order as the columns of \code{rna_data}.\cr
     The status column must be a factor, and the first level of the factor must correspond to the \code{"control"} state.\cr
     \itemize{
       \item Type: \code{data.frame}.
@@ -53,7 +52,7 @@ LMMDGEImpl <- R6Class(
     If \code{TRUE}, non-protein-coding genes are removed from the analysis.
     \itemize{
       \item Type: \code{boolean}.
-      \item Default value: \code{FALSE}.
+      \item Default value: \code{FALSE} (in the derived classes provided by this package).
     }
   }
 }
@@ -70,7 +69,7 @@ LMMDGEImpl <- R6Class(
   "LMMDGEImpl",
   inherit = LMMDGEAbstract,
   public = list(
-    compute = function(rna_data, rna_metadata, formula, filter_by_protein_coding = F) {
+    compute = function(rna_data, rna_metadata, formula, filter_by_protein_coding) {
       # do something
     }
   )

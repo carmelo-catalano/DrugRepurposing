@@ -8,15 +8,15 @@ Computes differential gene expression analysis using the Linear Mixed Model (LMM
 \cr
 The entire computation is performed using \code{GEORNASeqLMMVoomDGECore}.
 \code{GEORNASeqLMMVoomDGECore} is instantiated with the constructor argument \code{lmmVoomDGE} of
-type \code{LMMVoomDGEJulia}.
+type \code{LMMVoomDGELmer}.
 \cr
 See \code{GEORNASeqLMMVoomDGECore} for more information.
 }
 \usage{
 geoRNASeqLMMVoomDGELmer <- GEORNASeqLMMVoomDGELmer$new()
 result <- geoRNASeqLMMVoomDGELmer$compute(
-  rna_seq_data_filename, rna_seq_metadata, formula,
-  filter_by_protein_coding
+  rna_seq_data_filename, rna_seq_metadata, formula, random_effect_column_names,
+  sample_status_column_name, filter_by_protein_coding
 )
 }
 \arguments{
@@ -34,7 +34,7 @@ result <- geoRNASeqLMMVoomDGELmer$compute(
 \value{
 Same as in GEORNASeqLMMVoomDGEAbstract.
 \cr
-\code{Lmer} does not return p-value fields. Therefore, when LMM is computed using \code{lmer}, the fields \code{p.value} and \code{adj.p.value} are not included.
+\code{lmer} does not return p-value fields. Therefore, when LMM is computed using \code{lmer}, the fields \code{p.value} and \code{adj.p.value} are not included.
 }
 \examples{
 # Input data are the same as in GEORNASeqLMMVoomDGECore.

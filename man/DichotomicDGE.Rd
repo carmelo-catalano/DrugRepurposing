@@ -87,7 +87,7 @@ rownames(rna_data) <- c(1, 2, 3, 9, 10, 11, 12, 13) # gene id
 # 12       0.000   0.000   0.000   0.000
 # 13       5.883   6.170   6.459   6.781
 
-# the first column represents the gene id not the table's first column
+# the first column represents the row names (gene IDs), not a column of the table
 
 sample_01_map <- "1X01"
 # How the map is applied:

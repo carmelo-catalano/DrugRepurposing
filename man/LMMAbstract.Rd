@@ -28,7 +28,7 @@ LMMImpl <- R6Class(
   }
 }
 \value{
-The output of the LMM function used for the computation (i.e., \code{lmer} from the \pkg{lme4} package).
+The output of the LMM function used for the computation (e.g., \code{lmer} from the \pkg{lme4} package).
 }
 \examples{
 LMMImpl <- R6Class(

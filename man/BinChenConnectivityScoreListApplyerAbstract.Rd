@@ -2,9 +2,9 @@
 \alias{BinChenConnectivityScoreListApplyerAbstract}
 \title{Base Class for Computing Connectivity Score for All Input Drugs}
 \description{
-Base class for the constructor parameter \code{binChenConnectivityScoreListApplyer} of the class \code{link{BinChenDiseaseDrugListConnectivityScoreCore}}.\cr
+Base class for the constructor parameter \code{binChenConnectivityScoreListApplyer} of the class \code{\link{BinChenDiseaseSignatureDrugListConnectivityScoreCore}}.\cr
 This class computes the connectivity score for all input drugs.\cr
-The package includes two implementations: \code{link{BinChenConnectivityScoreListApplyerParallel}} and \code{link{BinChenConnectivityScoreListApplyerSync}}.
+The package includes two implementations: \code{\link{BinChenConnectivityScoreListApplyerParallel}} and \code{\link{BinChenConnectivityScoreListApplyerSync}}.
 }
 \usage{
 BinChenConnectivityScoreListApplyerImpl <- R6Class(
@@ -13,7 +13,7 @@ BinChenConnectivityScoreListApplyerImpl <- R6Class(
   public = list(
     compute = function(disease_signature_down_regulated_genes,
                        disease_signature_up_regulated_genes,
-                       drugs,
+                       drug_signatures,
                        random_connectivity_score_distribution) {
       # do something
     }
@@ -69,7 +69,7 @@ BinChenConnectivityScoreListApplyerImpl <- R6Class(
   public = list(
     compute = function(disease_signature_down_regulated_genes,
                        disease_signature_up_regulated_genes,
-                       drugs,
+                       drug_signatures,
                        random_connectivity_score_distribution) {
       # do something
     }

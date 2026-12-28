@@ -2,7 +2,7 @@
 \alias{DGE}
 \title{DGE table}
 \description{
-The DGE output or input format of DGE functions is a table (data.frame) containing the following columns:\cr
+The input or output format of the DGE functions is a table (data.frame) containing the following columns:\cr
 \code{gene_id} = Unique NCBI Gene ID\cr
 \code{DE_log2_FC} = Differential expression expressed as the log2 fold change\cr
 \code{std.error} = \code{DE_log2_FC / t.value}\cr

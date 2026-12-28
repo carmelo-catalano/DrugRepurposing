@@ -2,7 +2,7 @@
 \alias{GEORNASeqLMMVoomDGEAbstract}
 \title{Base class for computing differential gene expression using Linear Mixed Models and Voom-transformed data}
 \description{
-Base class for the constructor parameter \code{lmmVoomDGE} of the class \code{GEORNASeqLMMVoomDGE}.
+Base class for the constructor parameter \code{lmmVoomDGE} of the class \code{GEORNASeqLMMVoomDGECore}.
 \cr
 This class computes differential gene expression analysis using the Linear Mixed Model (LMM) with
 Voom-transformed data.
@@ -38,7 +38,7 @@ GEORNASeqLMMVoomDGEImpl <- R6Class(
   }
   \item{rna_seq_metadata}{
     RNA-Seq metadata table associated with the RNA-Seq data table.\cr
-    The metadata contains the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
+    The metadata contain the control/altered state of the samples, along with additional conditions (e.g., sample origin).\cr
     For each RNA-Seq sample column in the RNA-Seq data table, there must be a corresponding row in the \code{rna_seq_metadata} table.\cr
     One column of \code{rna_seq_metadata} must be named \code{"sample_id"} and must contain the sample IDs of the RNA-Seq experiments.
     This column is used to filter \code{rna_seq_data}: \code{rna_seq_data <- rna_seq_data[, rna_seq_metadata$sample_id]}.\cr
@@ -59,19 +59,19 @@ GEORNASeqLMMVoomDGEImpl <- R6Class(
       \item Type: \code{formula}.
     }
   }
-  \item{random_effect_column_name}{
+  \item{random_effect_column_names}{
     This argument specifies the name of the random effect column used to filter out low-level grouping variables.
     \itemize{
       \item Type: \code{character}.
     }
   }
   \item{sample_status_column_name}{
-    This argument specifies the name of the samples status column used to filter out non-significant genes.
+    This argument specifies the name of the sample status column used to filter out non-significant genes.
     \cr
     See \code{\link{LowCountsGeneFilter}} for more information.
     \itemize{
       \item Type: \code{character}.
-      \item Default value: \code{"sample_status"}
+      \item Default value: \code{"sample_status"} (in the derived classes provided by this package).
     }
   }
   \item{filter_by_protein_coding}{
@@ -86,7 +86,7 @@ Data frame. Columns: \code{DE_log2_FC}, \code{std.error}, \code{t.value}, \code{
 \cr
 \code{DE_log2_FC} represents differential expression = log2 fold change.
 \cr
-\code{Lmer} does not return p-value fields. Therefore, when LMM is computed using \code{lmer}, the fields \code{p.value} and \code{adj.p.value} are not included.
+\code{lmer} does not return p-value fields. Therefore, when LMM is computed using \code{lmer}, the fields \code{p.value} and \code{adj.p.value} are not included.
 }
 \examples{
 

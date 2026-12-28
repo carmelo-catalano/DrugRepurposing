@@ -10,8 +10,8 @@ A higher positive score implies stronger correlation, while a higher negative sc
 indicates greater anticorrelation.
 }
 \usage{
-BinChenCMapScoreByDrugDGE$new()
-BinChenCMapScoreByDrugDGE$compute(disease_signature_down_regulated_genes, disease_signature_up_regulated_genes, drug_signature)
+binChenCMapScoreByDrugDGE <- BinChenCMapScoreByDrugDGE$new()
+binChenCMapScoreByDrugDGE$compute(disease_signature_down_regulated_genes, disease_signature_up_regulated_genes, drug_signature)
 }
 \arguments{
   \item{disease_signature_down_regulated_genes}{

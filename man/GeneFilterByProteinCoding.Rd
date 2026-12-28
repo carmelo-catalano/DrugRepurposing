@@ -8,7 +8,7 @@ The filter is applied using the database \code{extdata/protein_coding_gene.Rds},
 This class provides 2 methods:
 \cr
 1) filterById(gene_expressions)\cr
-Filter genes by id;
+Filter genes by id.
 \cr
 2) filterByIdOnCondition(gene_expressions, filter_by_protein_coding)\cr
 Filter genes by id only if \code{filter_by_protein_coding = TRUE}.
@@ -28,8 +28,8 @@ geneFilterByProteinCoding$filterByIdOnCondition(gene_expressions, filter_by_prot
     }
   }
   \item{filter_by_protein_coding}{
-    Filter condition for the \code{filterByIdOnCondition} method. Filter is applied only if \code{filter_by_protein_coding = TRUE}
-    \itemize{
+    Filter condition for the \code{filterByIdOnCondition} method. Filter is applied only if \code{filter_by_protein_coding = TRUE}.
+\itemize{
       \item Type: \code{boolean}.
     }
   }
