@@ -7,32 +7,32 @@ GeneIdSymbolConverter <- R6Class(
     },
 
     idToSymbol = function(gene_id_list) {
-      return(private$fromFiled1ToField2(gene_id_list, "id", "symbol"))
+      return(private$fromField1ToField2(gene_id_list, "id", "symbol"))
     },
 
     symbolToId = function(gene_symbol_list) {
-      return(private$fromFiled1ToField2(gene_symbol_list, "symbol", "id"))
+      return(private$fromField1ToField2(gene_symbol_list, "symbol", "id"))
     },
 
     idToEnsemblId = function(gene_id_list) {
-      return(private$fromFiled1ToField2(gene_id_list, "id", "ensemblId"))
+      return(private$fromField1ToField2(gene_id_list, "id", "ensemblId"))
     },
 
     ensemblIdToId = function(gene_ensembl_id_list) {
-      return(private$fromFiled1ToField2(gene_ensembl_id_list, "ensemblId", "id"))
+      return(private$fromField1ToField2(gene_ensembl_id_list, "ensemblId", "id"))
     },
 
     ensemblIdToSymbol = function(gene_ensembl_id_list) {
-      return(private$fromFiled1ToField2(gene_ensembl_id_list, "ensemblId", "symbol"))
+      return(private$fromField1ToField2(gene_ensembl_id_list, "ensemblId", "symbol"))
     },
 
     symbolToEnsemblId = function(gene_symbol_list) {
-      return(private$fromFiled1ToField2(gene_symbol_list, "symbol", "ensemblId"))
+      return(private$fromField1ToField2(gene_symbol_list, "symbol", "ensemblId"))
     }
   ),
   private = list(
     gene_set = NA,
-    fromFiled1ToField2 = function(gene_list, from_field_name, to_field_name) {
+    fromField1ToField2 = function(gene_list, from_field_name, to_field_name) {
       select_genes <- subset(private$gene_set, private$gene_set[[from_field_name]] %in% gene_list)
       select_genes <- select_genes[match(gene_list, select_genes[[from_field_name]]),]
       return(as.character(select_genes[[to_field_name]]))

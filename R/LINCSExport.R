@@ -9,8 +9,8 @@ LINCSExport <- R6Class(
           stop("the lincsExperimentMetaDataSetuper instance must be of type LINCSMetadataSetuperAbstract")
         private$lincsMetadataSetuper <- lincsMetadataSetuper
       }
-      lincsSGCTXDataRowLoader <- LINCSGCTXDataRowLoader$new(gctx_archive_filename)
-      private$lincsExportByGeneList <- LINCSExportByGeneList$new(lincsSGCTXDataRowLoader)
+      lincsGCTXDataRowLoader <- LINCSGCTXDataRowLoader$new(gctx_archive_filename)
+      private$lincsExportByGeneList <- LINCSExportByGeneList$new(lincsGCTXDataRowLoader)
     },
     export = function(gene_list,
                       drug_perturbation_times,

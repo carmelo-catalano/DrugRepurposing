@@ -4,7 +4,7 @@ LMMVoomDGELmer <- R6Class(
   public = list(
     initialize = function() {
       private$lmmVoom <- LMMVoom$new()
-      private$lmmLMerToDataFrameMapper <- LMMLmerToDataFrameMapper$new()
+      private$lmmLmerToDataFrameMapper <- LMMLmerToDataFrameMapper$new()
       private$geneFilterByProteinCoding <- GeneFilterByProteinCoding$new()
     },
     compute = function(rna_seq_data, rna_seq_metadata, formula, filter_by_protein_coding = FALSE) {
@@ -25,7 +25,7 @@ LMMVoomDGELmer <- R6Class(
       for (i in 1:data_size[1]) {
         rna_data[[dependent_variable_name]] <- as.numeric(voom_data$E[i,])
         dge <- lmer(lmer_formula, rna_data, weights = voom_data$weights[i,], control = lmerControl(calc.derivs = FALSE))
-        differential_expression <- rbind(differential_expression, private$lmmLMerToDataFrameMapper$map(dge, rownames(voom_data$E)[i]))
+        differential_expression <- rbind(differential_expression, private$lmmLmerToDataFrameMapper$map(dge, rownames(voom_data$E)[i]))
       }
       totalTime <- Sys.time() - partialStartTime
       dgrpLogger$log(sprintf("end Lmer computation, time: %s %s", totalTime, attr(totalTime, "units")))
@@ -39,6 +39,6 @@ LMMVoomDGELmer <- R6Class(
   private = list(
     geneFilterByProteinCoding = NA,
     lmmVoom = NA,
-    lmmLMerToDataFrameMapper = NA
+    lmmLmerToDataFrameMapper = NA
   )
 )

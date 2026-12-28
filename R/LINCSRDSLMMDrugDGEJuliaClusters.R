@@ -2,7 +2,7 @@ LINCSRDSLMMDrugDGEJuliaClusters <- R6Class(
   "LINCSRDSLMMDrugDGEJuliaClusters",
   public = list(
     initialize = function(lincs_splitted_level3_dir, output_DGE_dir, cluster_start_delay = 40, skip_already_computed_genes = FALSE) {
-      private$validate_cunstructor_parameters(lincs_splitted_level3_dir, output_DGE_dir, cluster_start_delay, skip_already_computed_genes)
+      private$validate_constructor_parameters(lincs_splitted_level3_dir, output_DGE_dir, cluster_start_delay, skip_already_computed_genes)
       private$lincs_splitted_level3_dir <- add_slash_to_directory_path(lincs_splitted_level3_dir)
       private$output_DGE_dir <- add_slash_to_directory_path(output_DGE_dir)
       private$cluster_start_delay <- cluster_start_delay
@@ -37,7 +37,7 @@ LINCSRDSLMMDrugDGEJuliaClusters <- R6Class(
       dgrpLogger$log(sprintf("end chunk number %s computation, time: %s %s", chunk$number, totalTime, attr(totalTime, "units")))
       return(NA)
     },
-    validate_cunstructor_parameters = function(lincs_splitted_level3_dir, output_DGE_dir, cluster_start_delay, skip_already_computed_genes) {
+    validate_constructor_parameters = function(lincs_splitted_level3_dir, output_DGE_dir, cluster_start_delay, skip_already_computed_genes) {
       if (obj_is_na_or_NULL(lincs_splitted_level3_dir)) {
         stop("lincs_splitted_level3_dir must be specified")
       }
