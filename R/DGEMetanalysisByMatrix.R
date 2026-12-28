@@ -6,17 +6,17 @@ DGEMetanalysisByMatrix <- R6Class(
     },
     compute = function(dge_A, dge_B) {
       startTime <- Sys.time()
-      dgrpLogger$log("start meta analysis")
+      dgrpLogger$log("start meta-analysis")
       ### Combine 6h and 24h using meta-analysis: ###
 
-      # calcola l'intersezione dei nomi dei farmaci tra gli insieme drugs_6h e drugs_24h.
+      # calcola l'intersezione dei nomi dei farmaci tra gli insiemi drugs_6h e drugs_24h.
       # merge fa la natural join
       drug_by_gene_DGE_A_B <- merge(x = dge_A, y = dge_B, by = c("gene_id", "drug"))
       # assegna i nomi alle colonne
       colnames(drug_by_gene_DGE_A_B)[3:12] <- c("DE_log2_FC_A", "std.error_A", "t.value_A", "p.value_A", "adj.p.value_A")
       colnames(drug_by_gene_DGE_A_B)[8:12] <- c("DE_log2_FC_B", "std.error_B", "t.value_B", "p.value_B", "adj.p.value_B")
 
-      # in questo ciclo for viene fatta la meta analisi per calcolare l'effetto combinato di drugs_6h e drugs_24h
+      # in questo ciclo for viene fatta la meta-analisi per calcolare l'effetto combinato di drugs_6h e drugs_24h
       total_drug_by_gene_dges <- nrow(drug_by_gene_DGE_A_B)
       meta_analysis_A_B <- data.frame(matrix(NA, nrow = total_drug_by_gene_dges, ncol = 16))
       dgrpLogger$log(sprintf("dge common drugs: %s", total_drug_by_gene_dges))

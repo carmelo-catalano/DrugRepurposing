@@ -8,8 +8,8 @@ LINCSGCTXDataLoader <- R6Class(
     load = function(gene_id, metadata) {
       startTime <- Sys.time()
       # 65 GB file, download from https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92742
-      # legge l'epsressione genica del gene "gene_id" ottenuta mediante gli esperimenti
-      # experiment_info_list$inst_id (sono tanti esperimenti, nell'ordine delle decina di migliaia).
+      # legge l'espressione genica del gene "gene_id" ottenuta mediante gli esperimenti
+      # experiment_info_list$inst_id (sono tanti esperimenti, nell'ordine delle decine di migliaia).
       # Si ottiene una matrice di una riga. La matrice ha come intestazione delle colonne
       # gli id degli esperimenti e come intestazione dell'unica riga l'id del gene. Esempio:
       #       ASG001_MCF7_6H_X2_B7_DUO52HI53LO:A13  ASG001_MCF7_6H_X2_B7_DUO52HI53LO:D13  ASG001_MCF7_6H_X2_B7_DUO52HI53LO:F13

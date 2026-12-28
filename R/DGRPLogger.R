@@ -16,7 +16,7 @@ DGRPLogger <- R6Class(
     },
     config = function(mode, log_file_name = NA) {
       if (dgrp_logger_modes$FILE %in% mode & obj_is_na(log_file_name)) {
-        stop("logger mode is \"FILE\" field \"log_file_name\" must be specified")
+        stop("logger mode is \"FILE\", field \"log_file_name\" must be specified")
       }
 
       if (dgrp_logger_modes$CONSOLE %in% mode)

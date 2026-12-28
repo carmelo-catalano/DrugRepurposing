@@ -31,7 +31,7 @@ BinChenDiseaseSignatureDrugListConnectivityScoreCore <- R6Class(
       # ethoprop     drugs/ethoprop.Rds
       # ethotoin     drugs/ethotoin.Rds
 
-      # generates the random distribution needed for the p-value caclocation
+      # generates the random distribution needed for the p-value calculation
       startTime <- Sys.time()
       dgrpLogger$log(sprintf("start connectivity score computation by Bin Chen Algorithm"))
       disease_signature_down_regulated_genes <- private$downregulatedGeneFilter$filter(disease_signature)

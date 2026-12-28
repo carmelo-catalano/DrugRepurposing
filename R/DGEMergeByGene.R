@@ -6,7 +6,7 @@ DGEMergeByGene <- R6Class(
     },
     merge = function(gene_list, drug_list, input_dge_dir, output_drugs_dge_dir, drug_field_name, dge_filename_pattern = "#id.Rds") {
       if (!private$filenameBuilder$valid_filename_pattern(dge_filename_pattern)) {
-        stop("dge_filename_pattern should contain \"#id\" patten")
+        stop("dge_filename_pattern should contain \"#id\" pattern")
       }
       input_dge_dir <- add_slash_to_directory_path(input_dge_dir)
       output_drugs_dge_dir <- add_slash_to_directory_path(output_drugs_dge_dir)
