@@ -17,7 +17,7 @@ The connectivity scores are computed by `BinChenDiseaseDGEDrugListConnectivitySc
 
 RNA data must follow a negative binomial distribution, typically data from RNA-Seq-like analyses.
 
-The input RNA-Seq data file is sourced from NCBI [https://www.ncbi.nlm.nih.gov/](https://www.ncbi.nlm.nih.gov/)..
+The input RNA-Seq data file is sourced from NCBI [https://www.ncbi.nlm.nih.gov/](https://www.ncbi.nlm.nih.gov/).
 
 ```{r setup, include=FALSE}
 library(DrugRepurposing)

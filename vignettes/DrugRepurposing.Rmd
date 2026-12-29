@@ -9,11 +9,11 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 # Description
-  This package provides a set of tools for analyzing genetic data from disease and drug studies to identify potential new uses for existing drugs, in other words, it serves as a drug repurposing system.
+  This package provides a set of tools for analyzing genetic data from disease and drug studies to identify potential new uses for existing drugs; in other words, it serves as a drug repurposing system.
 
   An interesting application involves using genetic data from currently untreatable diseases to generate a list of candidate drugs for their treatment. The obtained results must then be validated in the laboratory.
 
-  The basic idea is to analyze the sequencing of four transcriptomes from: healthy sample, diseased sample, diseased sample treated with a control vehicle, and diseased sample treated with drugs, in order to identify potential connections between drugs and diseases.
+  The basic idea is to analyze the sequencing of four transcriptomes from: a healthy sample, a diseased sample, a diseased sample treated with a control vehicle, and a diseased sample treated with drugs, in order to identify potential connections between drugs and diseases.
 
   This technique, known as "transcriptome signature reversion," has already been proposed and validated in several studies (e.g., [1,2]).
 
@@ -28,9 +28,9 @@ was used as the starting point for the development of DrugRepurposing.
 
 The core class for drug repurposing, `BinChenCMapScoreByDrugRank`, was extracted from the software accompanying the second article by Bin Chen et al., available at [https://github.com/Bin-Chen-Lab/RGES](https://github.com/Bin-Chen-Lab/RGES).
 
-Alternatively to `BinChenCMapScoreByDrugRank` is possible to use `connectivityScore` from `PharmacoGx`.
+As an alternative to `BinChenCMapScoreByDrugRank`, it is possible to use `connectivityScore` from `PharmacoGx`.
 
-The transcriptome reversion system provided in this package implements the same mathematical model described by Karel K. M. Koudijs et al., but with significantly more efficient computational procedures. Thanks to concurrent programming, optimized algorithms, and the use of the Julia programming language, the new software is up to 70 times faster than the original version developed by Koudijs. However, the support of parallel processing is fully supported only on unix like systems.
+The transcriptome reversion system provided in this package implements the same mathematical model described by Karel K. M. Koudijs et al., but with significantly more efficient computational procedures. Thanks to concurrent programming, optimized algorithms, and the use of the Julia programming language, the new software is up to 70 times faster than the original version developed by Koudijs. However, parallel processing is fully supported only on Unix-like systems.
 
 ## Drug repurposing analysis
 The implemented repurposing pipeline consists of four principal stages:
@@ -41,7 +41,7 @@ The implemented repurposing pipeline consists of four principal stages:
 2.	**Drug DGE Generation**. DGE is computed for samples exposed to drugs versus vehicle-treated controls. This step is repeated for each compound under evaluation.
 
 
-3.	**Signature Generation**. The most differential expressed genes are selected using either:
+3.	**Signature Generation**. The most differentially expressed genes are selected using either:
 * the top n genes ranked by absolute t-value (typically 50–150), or
 
 * genes with adjusted p-value < 0.001 and absolute log fold change above a specified threshold (e.g., 1.5).
@@ -69,20 +69,20 @@ The package provides two classes of DGE methods:
 * Dichotomic Models for pairwise comparisons (e.g., disease vs. control).
 * Linear Mixed Models (LMM) for analyses involving additional factors such as tissue origin.
 
-Support is provided for data following both normal distributions (e.g., microarray) and negative binomial distributions (e.g., RNA-Seq), with RNA-seq data requiring a preprocessing step via the voom transformation.
+Support is provided for data following both normal distributions (e.g., microarray) and negative binomial distributions (e.g., RNA-Seq), with RNA-Seq data requiring a preprocessing step via the voom transformation.
 
 
 ## Differential Gene Expression (DGE) analysis
 This package provides four types of functions to compute differential gene expression (DGE) for four different types of RNA data:
 
-1. **RNA data counts following a "negative binomial distribution" (typically RNA-seq data) with a single condition "altered state/control state"**.\
+1. **RNA data counts following a "negative binomial distribution" (typically RNA-Seq data) with a single condition "altered state/control state"**.\
 These functions are based on the voom transformation and `lmFit` from the `limma` package.
 They are referred to as Dichotomic voom DGE.
 
-2. **RNA data counts following a "negative binomial distribution" (typically RNA-seq data)  with additional conditions beyond the base "altered state/control state"**.\
+2. **RNA data counts following a "negative binomial distribution" (typically RNA-Seq data)  with additional conditions beyond the base "altered state/control state"**.\
  For example, in a disease analysis, samples may also differ by tissue of origin in addition to the "altered state/control state" condition.
 These functions are based on the voom transformation and Linear Mixed Models (LMM).
-The Linear Mixed Model is computed using one of the following functions: `lmer` from `lme4`, `dream` from `variancePartition`, or `fit` from Julia programming language.
+The Linear Mixed Model is computed using one of the following functions: `lmer` from `lme4`, `dream` from `variancePartition`, or `fit` from the Julia programming language.
 They are referred to as LMM voom DGE.
 
 3. **RNA data log-counts following a "normal distribution" (typically microarray data) with a single condition "altered state/control state"**.\
@@ -90,16 +90,16 @@ These functions are based on `lmFit` from the limma package.
 They are referred to as Dichotomic DGE.
 
 4. **RNA data log-counts following a "normal distribution" (typically microarray data) with additional conditions beyond the base "altered state/control state"**.\
-For example, in a disease analysis, samples may differ by tissue of origin in addition to the "altered/control condition".
+For example, in a disease analysis, samples may differ by tissue of origin in addition to the "altered state/control state".
 These functions are based on Linear Mixed Models (LMM).
-The Linear Mixed Model is computed using one of the following functions: `lmer` from `lme4`, `dream` from `variancePartition`, or `fit` from Julia programming language.
+The Linear Mixed Model is computed using one of the following functions: `lmer` from `lme4`, `dream` from `variancePartition`, or `fit` from the Julia programming language.
 They are referred to as LMM DGE.
 
 For further information about voom, see:
 *voom: Precision weights unlock linear model analysis tools for RNA-seq read counts - Charity W Law, Yunshun Chen, Wei Shi, Gordon K Smyth - 2014*
 
 ## DGE format
-The DGE output format of DGE functions is a data.frame containing the following columns:\
+The output format of the DGE functions is a data.frame containing the following columns:\
 `gene_id` = Unique NCBI Gene ID\
 `DE_log2_FC` = Differential expression expressed as the log2 fold change\
 `std.error` = `DE_log2_FC / t.value`\
@@ -133,7 +133,7 @@ The "estimate" column represents a gene-level statistic derived from the DGE ana
 
 This package adopts the convention defined by Koudijs et al. [1], in which the t-value is used as the expression estimate.
 
-In contrast, the implementation by Chen et al. [2] uses the log fold change.\cr
+In contrast, the implementation by Chen et al. [2] uses the log fold change.
 
 **Note**: For connectivity score computation, the "estimate" value is needed.
 The sign of the "estimate" indicates the status of the gene: positive = upregulated, negative = downregulated.
@@ -201,8 +201,8 @@ RNA expression data.
 For each row in the table GSE92742_Broad_LINCS_inst_info.txt, there is a corresponding column in
 GSE92742_Broad_LINCS_Level3_INF_mlr12k_n1319138x12328.gctx. The column name matches the
 inst_id column in GSE92742_Broad_LINCS_inst_info.txt.
-The table contains only one row, which represents the gene expression level.
-Data follow the "normal distribution".
+Each row corresponds to a gene and contains its expression levels.
+The data follow the "normal distribution".
 
 See example below.
 
@@ -249,8 +249,8 @@ GSE92742_Broad_LINCS_Level3_INF_mlr12k_n1319138x12328.gctx
 ```
 
 ## Parallel Processing
-The parallel processing is controlled by the `processorCores` instance of the `ProcessorCores` class.
-Through  `processorCores` instance, it is possible to retrieve the number of processor cores available on the system and to configure how many cores are used for parallel processing.\
+Parallel processing is controlled by the `processorCores` instance of the `ProcessorCores` class.
+Through the `processorCores` instance, it is possible to retrieve the number of processor cores available on the system and to configure how many cores are used for parallel processing.\
 For more information, see the `ProcessorCores` documentation.
 
 ## Logging system
@@ -273,7 +273,7 @@ In the package code, there are more than 100 tests that can be taken as examples
 ## Abstract Classes
 In order to make the software structure clearer and facilitate the use of the “strategy design pattern”, pseudo-abstract classes have been created to mimic the behavior of abstract classes found in more structured languages than R, such as C++ or Java.
 
-These classes allow constructor parameters to be “typed” preventing the use of collaborators of the wrong type. As an example, one can see the `lmmVoomDGE` parameter of the constructor of the `GEORNASeqLMMVoomDGE` class.
+These classes allow constructor parameters to be “typed”, preventing the use of collaborators of the wrong type. As an example, one can see the `lmmVoomDGE` parameter of the constructor of the `GEORNASeqLMMVoomDGECore` class.
 
 ## Suggestion
   For better use of this package, it is recommended to consult the code at: [https://github.com/carmelo-catalano/DrugRepurposing](https://github.com/carmelo-catalano/DrugRepurposing)
@@ -289,15 +289,14 @@ These classes allow constructor parameters to be “typed” preventing the use 
 Statistical analyses are performed using the following libraries: limma, lme4, dream, and the Julia programming language.
 
 ## Julia
-  To achieve a significant performance boost in the calculation of mixed linear models, the Julia programming language has been utilized. DrugRepurposing is able to invoke Julia's fit function, which makes it possible to compute linear mixed models up to 70 times faster than `lmer`.
+  To achieve a significant performance boost in the calculation of linear mixed models, the Julia programming language has been utilized. DrugRepurposing is able to invoke Julia's fit function, which makes it possible to compute linear mixed models up to 70 times faster than `lmer`.
 
-  The porting between R and Julia is accomplished through the `JuliaCall` library.
-}
+  The interface between R and Julia is accomplished through the `JuliaCall` library.
 
 ## Julia installation
   For Julia environment installation, see: https://julialang.org/.
 
-  After installing Julia on your system, you need to install the Julia packages MixedModels and DataFrames:
+  After installing Julia on your system, you need to install the following Julia packages:
 
    ```
    import Pkg;
@@ -311,12 +310,12 @@ Statistical analyses are performed using the following libraries: limma, lme4, d
   If your R environment is unable to locate the Julia installation, you may need to configure the JULIA_HOME environment variable. Try one or both of the following instructions:
 
 1.   Option 1: Set JULIA_HOME within R.\
-  options(JULIA_HOME = "/your-julia-installation-folder/bin/").\
+  options(JULIA_HOME = "/your-julia-installation-folder/bin/")\
   This command sets the JULIA_HOME option within your current R session, pointing to the Julia executable. To make it persistent, you can add this line to your .Rprofile file.
 
 2. Option 2: Set JULIA_HOME in your system environment.\
     Bash\
-    export JULIA_HOME=/your-julia-installation-folder/bin/.\
+    export JULIA_HOME=/your-julia-installation-folder/bin/\
     This command sets the JULIA_HOME environment variable for your current shell session. You might need to add this line to your shell's configuration file (e.g., .bashrc, .zshrc) to make it permanent.
 
 
@@ -346,26 +345,26 @@ GEORNASeqDichotomicVoomDGE
 
 **LMM differential gene expression**
 ```
-LMMDreamDGE
-LMMJuliaDGE
-LMMLmerDGE
-LMMVoomDreamDGE
-LMMVoomJuliaDGE
-LMMVoomLmerDGE
-GEORNASeqLMMVoomDreamDGE
-GEORNASeqLMMVoomJuliaDGE
-GEORNASeqLMMVoomLmerDGE
+LMMDGEDream
+LMMDGEJulia
+LMMDGELmer
+LMMVoomDGEDream
+LMMVoomDGEJulia
+LMMVoomDGELmer
+GEORNASeqLMMVoomDGEDream
+GEORNASeqLMMVoomDGEJulia
+GEORNASeqLMMVoomDGELmer
 LINCSRDSLMMDrugDGEJulia
 LINCSRDSLMMDrugDGEJuliaClusters
 LINCSRDSLMMDrugDGELmer
 ```
 
-**Metanalysis**
+**Meta-analysis**
 ```
 DGEMetanalysisByMatrix
 ```
 
-**LINCS [3] GCTX archive export**
+**LINCS [4] GCTX archive export**
 ```
 LINCSExport
 ```

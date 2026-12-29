@@ -12,7 +12,7 @@ vignette: >
 Given a disease RNA-Seq data analysis and a list of drug DGEs, `LMMVoomDrugRepurpose` computes the
 connectivity score between the disease and the drugs.
 
-`LMMVoomDrugRepurpose` calculates differential gene expression from RNA-seq data using a
+`LMMVoomDrugRepurpose` calculates differential gene expression from RNA-Seq data using a
 Linear Mixed Model, and then computes the connectivity score between the disease DGE and the drug DGEs.
 
 RNA data must follow a negative binomial distribution, typically data from RNA-Seq-like analyses.
@@ -38,7 +38,7 @@ rownames(rna_seq_data) <- c(1, 2, 9, 12, 13, 14, 21, 25) # gene id
 
 # rna_seq_data =
 #      GSM1     GSM2      GSM3     GSM4     GSM5   GSM6   GSM7
-# 2    262      116       111      162      82     92     192
+# 1    262      116       111      162      82     92     192
 # 2    281897   337026    111736   219471   471    9471   2191
 # 3    463      261       193      281      981    201    181
 # 9    12301    3277      862      5990     590    1990   3990
@@ -131,8 +131,8 @@ EasyDrugSignatureLoader <- R6Class(
 
 easyDrugSignatureLoader <- EasyDrugSignatureLoader$new(drugs_rna_data)
 
-lmmVoomDGEJulia <- LMMVoomDGEDream$new()
-lmmVoomDrugRepurpose <- LMMVoomDrugRepurpose$new(lmmVoomDGE = lmmVoomDGEJulia, drugSignatureLoader = easyDrugSignatureLoader)
+lmmVoomDGEDream <- LMMVoomDGEDream$new()
+lmmVoomDrugRepurpose <- LMMVoomDrugRepurpose$new(lmmVoomDGE = lmmVoomDGEDream, drugSignatureLoader = easyDrugSignatureLoader)
 lmmVoomDrugRepurpose$compute(
   rna_seq_data = rna_seq_data,
   rna_seq_metadata = rna_seq_metadata,

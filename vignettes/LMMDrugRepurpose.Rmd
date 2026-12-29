@@ -16,9 +16,9 @@ Linear Mixed Model, and then computes the connectivity score between the disease
 
 This class creates an instance of `LMMDrugRepurposeCore` and uses it for the computation.
 
-RNA data must be on the "normal distribution", usually data from microarray like analysis.
+RNA data must follow the "normal distribution", usually data from microarray-like analysis.
 
-For RNA data on negative binomial distribution like Illumina RNA-Seq see  `LMMVoomDrugRepurpose`.
+For RNA data following a negative binomial distribution, like Illumina RNA-Seq, see `LMMVoomDrugRepurpose`.
 ```{r setup, include=FALSE}
 library(DrugRepurposing)
 ```
@@ -72,7 +72,7 @@ rna_metadata <- data.frame(
 # GSM5        Cerebellum              ALS
 # GSM6        Cerebellum              ALS
 # GSM7        Cerebellum              ALS
-# GCS8        Cerebellum              ALS
+# GSM8        Cerebellum              ALS
 # GSM9        Cerebellum              ALS
 # GSM10       Spinal Cord Lumbar      ALS
 # GSM11       Spinal Cord Lumbar      Control

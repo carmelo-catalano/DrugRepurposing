@@ -12,7 +12,7 @@ vignette: >
 Given a disease RNA-Seq analysis and a list of drug signatures, `DichotomicVoomDrugRepurpose`
  computes the connectivity score between the disease and the drugs.
 
-This class composes the classes `DichotomicDGE` and `BinChenDiseaseDGEDrugListConnectivityScore`
+This class composes the classes `DichotomicVoomDGE` and `BinChenDiseaseDGEDrugListConnectivityScore`
 through the `DichotomicDrugRepurposeCore` class.
 
 Disease RNA-Seq data must be expressed as counts.

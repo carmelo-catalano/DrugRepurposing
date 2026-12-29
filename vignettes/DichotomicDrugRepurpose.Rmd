@@ -9,16 +9,16 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 # Description
-Given a disease RNA data analysis and a list of drug signatures, `DichotomicDrugRepurposeCore` computes the connectivity score between the disease and the drugs.
+Given a disease RNA data analysis and a list of drug signatures, `DichotomicDrugRepurpose` computes the connectivity score between the disease and the drugs.
 
 This class composes the classes `DichotomicDGE` and `BinChenDiseaseDGEDrugListConnectivityScore`
- through `DichotomicDrugRepurposeCore` class.
+ through the `DichotomicDrugRepurposeCore` class.
 
 Disease RNA data must be expressed as log-ratios or log-expression values.
 
-RNA data must be on the "normal distribution", usually data from microarray like analysis.
+RNA data must follow the "normal distribution", usually data from microarray-like analysis.
 
-For RNA data on negative binomial distribution like Illumina RNA-Seq see `DichotomicVoomDrugRepurpose`.
+For RNA data following a negative binomial distribution, like Illumina RNA-Seq, see `DichotomicVoomDrugRepurpose`.
 
 ```{r setup, include=FALSE}
 library(DrugRepurposing)
@@ -42,22 +42,22 @@ rna_data <- matrix(
 
 # rna_data =
 # GeneID   GSM1        GSM2        GSM3        GSM4
-# 1        6.930737    6.554589    6.643856    5.954196
-# 2        6.643856    6.741467    5.392317    6.672425
-# 3        5.247928    7.721099    7.348728    6.614710
-# 9        7.169925    6.247928    7.491853    5.169925
-# 10       7.303781    7.139551    6.044394    6.988685
-# 11       6.375039    6.569856    5.700440    7.357552
-# 12       6.108524    5.554589    6.169925    6.954196
-# 13       7.055282    6.392317    5.247928    6.285402
+# 780      6.930737    6.554589    6.643856    5.954196
+# 7849     6.643856    6.741467    5.392317    6.672425
+# 2049     5.247928    7.721099    7.348728    6.614710
+# 2101     7.169925    6.247928    7.491853    5.169925
+# 8717     7.303781    7.139551    6.044394    6.988685
+# 10594    6.375039    6.569856    5.700440    7.357552
+# 826      6.108524    5.554589    6.169925    6.954196
+# 11224    7.055282    6.392317    5.247928    6.285402
 
 
 sample_01_map <- "1X01"
 
 # How the map is applied:
-#           1      X      0      1
-# GeneID   GSM1   GSM2   GSM3   GSM4
-# 1        262    116    111    162
+#          1          X          0          1
+# GeneID   GSM1       GSM2       GSM3       GSM4
+# 780      6.930737   6.554589   6.643856   5.954196
 # ...
 #
 #

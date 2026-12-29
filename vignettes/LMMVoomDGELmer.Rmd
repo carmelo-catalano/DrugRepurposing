@@ -19,7 +19,7 @@ The input consists of two groups of RNA data analysis from tissues under differe
 For example, a disease-affected group and a control group.
 
 Unlike the dichotomous case, where groups are divided only into "control/altered state", additional conditions exist under which the experiments were conducted. For instance, multiple RNA plates were used, or tissues originated from different parts of the body.
-RNA data must follow "normal distribution", which is typical for RNA microarray analysis.
+RNA data must follow the "normal distribution", which is typical for RNA microarray analysis.
 
 For RNA data following a "normal distribution", refer to `LMMDGEDream`, `LMMDGEJulia`, or `LMMDGELmer`.
 

@@ -11,11 +11,11 @@ vignette: >
 # Description
 Given a disease RNA-Seq analysis and a list of drug DGEs, `GEORNASeqLMMVoomDrugRepurpose`
 computes the connectivity score between the disease and the drug DGEs.
-\cr
-`GEORNASeqLMMVoomDrugRepurpose` calculates differential gene expression from RNA-seq data using a
+
+`GEORNASeqLMMVoomDrugRepurpose` calculates differential gene expression from RNA-Seq data using a
 Linear Mixed Model, and then computes the connectivity score between the disease DGE and the drug DGEs.
-\cr
-This class composes the class BinChenDiseaseDGEDrugListConnectivityScore and an implementation
+
+This class composes the class `BinChenDiseaseDGEDrugListConnectivityScore` and an implementation
 of `GEORNASeqLMMVoomDGEAbstract`.
 
 RNA data must follow a negative binomial distribution, typically data from RNA-Seq-like analyses.

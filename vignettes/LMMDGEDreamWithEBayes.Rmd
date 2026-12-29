@@ -15,15 +15,15 @@ Computes differential gene expression analysis using the Linear Mixed Model (LMM
 
 The LMM computation is performed using the `dream` function (library `variancePartition`).
 
-After the `dream` computation is completed "Empirical Bayes Statistics for Differential Expression" are applied (`variancePartition::eBayes`).
+After the `dream` computation is completed, "Empirical Bayes Statistics for Differential Expression" are applied (`variancePartition::eBayes`).
 
 The input consists of two groups of RNA data analysis from tissues under different conditions: control/altered state.
 For example, a disease-affected group and a control group.
 
 Unlike the dichotomous case, where groups are divided only into "control/altered state", additional conditions exist under which the experiments were conducted. For instance, multiple RNA plates were used, or tissues originated from different parts of the body.
-RNA data must follow "normal distribution", which is typical for RNA microarray analysis.
+RNA data must follow the "normal distribution", which is typical for RNA microarray analysis.
 
-For RNA data following a "negative binomial distribution", refer to `LMMVoomDGEDream`,`LMMVoomDGEDreamWithEBayes`, `LMMVoomDGEJulia`, or `LMMVoomDGELmer`.
+For RNA data following a "negative binomial distribution", refer to `LMMVoomDGEDream`, `LMMVoomDGEDreamWithEBayes`, `LMMVoomDGEJulia`, or `LMMVoomDGELmer`.
 
 
 
