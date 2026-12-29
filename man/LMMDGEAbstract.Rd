@@ -1,11 +1,11 @@
 \name{LMMDGEAbstract}
 \alias{LMMDGEAbstract}
-\title{Base class for LMMDGE classes}
+\title{Base class for LMMDGE implementations}
 \description{
-Base class for \code{LMMDGE} classes. Computes a differential gene expression (\link{DGE}) analysis by
+Base class for \code{LMMDGE} implementations. Computes a differential gene expression (\link{DGE}) analysis by
 Linear Mixed Model (LMM).
 \cr
-This package provides three implementations: \code{LMMDGEDream}, \code{LMMDGEJulia}, and \code{LMMDGELmer}.
+This package provides four implementations: \code{LMMDGEDream}, \code{LMMDGEDreamWithEBayes}, \code{LMMDGEJulia}, and \code{LMMDGELmer}.
 }
 \usage{
 LMMDGEImpl <- R6Class(

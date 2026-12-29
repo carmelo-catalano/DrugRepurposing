@@ -1,8 +1,8 @@
 \name{LMMAbstract}
 \alias{LMMAbstract}
-\title{Base class for LMM classes}
+\title{Base class for LMM implementations}
 \description{
-Base class for LMM classes. The \code{compute} method calculates a Linear Mixed Model (LMM). The \code{getFormula} method returns the formula used for LMM computation.
+Base class for LMM implementations. The \code{compute} method calculates a Linear Mixed Model (LMM). The \code{getFormula} method returns the formula used for LMM computation.
 This package provides four implementations: \code{LINCSLMMJulia}, \code{LINCSLMMLmer}, \code{LMMJulia}, \code{LMMLmer}.
 }
 \usage{

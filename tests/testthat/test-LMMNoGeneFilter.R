@@ -19,7 +19,7 @@ rna_seq_data <- geoRNASeqLMMDataLoader$load(rna_seq_data_filename, rna_seq_metad
 result <- sut$filter(rna_seq_data, rna_seq_metadata)
 
 # then
-test_that("test-LMMLowCountsGeneFilter", {
+test_that("test-LMMNoGeneFilter", {
   expect_equal(result$rna_data, rna_seq_data)
   expect_equal(result$rna_metadata, rna_seq_metadata)
 }

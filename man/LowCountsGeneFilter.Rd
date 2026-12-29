@@ -4,11 +4,11 @@
 \description{
 Typically, this filter is used for RNA-Seq data.
 \cr
-Filters out low count genes.
+Filters out low-count genes.
 \cr
-\code{sample_statuses: Control, Control, Test_sample, Comtol, Test_sample, ...}
+\code{sample_statuses: Control, Control, Test_sample, Control, Test_sample, ...}
 \cr
-keep genes with at least N counts > private$threshold, where N = size of smallest group, the code is:
+Genes with a count greater than or equal to the threshold in at least N samples are kept, where N is the size of the smallest group. The code is:
 \code{keep <- rowSums(gene_expressions >= private$threshold) >= min(table(sample_statuses))}
 \code{gene_expressions <- gene_expressions[keep,]}
 \cr

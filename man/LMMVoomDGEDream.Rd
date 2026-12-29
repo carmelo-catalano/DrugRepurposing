@@ -43,7 +43,7 @@ rownames(rna_seq_data) <- c(1, 2, 3, 9, 10, 11, 12, 13) # gene id
 
 # rna_seq_data =
 #      GSM1     GSM2      GSM3     GSM4     GSM5   GSM6   GSM7
-# 2    262      116       111      162      82     92     192
+# 1    262      116       111      162      82     92     192
 # 2    281897   337026    111736   219471   471    9471   2191
 # 3    463      261       193      281      981    201    181
 # 9    12301    3277      862      5990     590    1990   3990
@@ -58,9 +58,11 @@ rna_seq_metadata <- data.frame(
              "Spinal Cord Lumbar", "Spinal Cord Lumbar", "Cerebellum", "Cerebellum"),
   subject_id = c("NEUEL133AK6", "NEUYV496XLP", "NEUZU200WEQ", "NEUEC006FND",
                  "NEUKM699KKH", "NEUJZ255ZC5", "NEUJZ233ZL3"),
-  tissue_status = c("ALS Spectrum MND", "ALS Spectrum MND", "ALS Spectrum MND",
-                    "Non-Neurological Control", "ALS Spectrum MND", "ALS Spectrum MND",
-                    "Non-Neurological Control")
+  # the first level of the factor must be the control state
+  tissue_status = factor(c("ALS Spectrum MND", "ALS Spectrum MND", "ALS Spectrum MND",
+                           "Non-Neurological Control", "ALS Spectrum MND", "ALS Spectrum MND",
+                           "Non-Neurological Control"),
+                         levels = c("Non-Neurological Control", "ALS Spectrum MND"))
 )
 
 # rna_seq_metadata =
@@ -79,14 +81,14 @@ lmmVoomDGEDream <- LMMVoomDGEDream$new()
 lmmVoomDGEDream$compute(rna_seq_data, rna_seq_metadata, formula, filter_by_protein_coding)
 
 # output =
-# gene_id   DE_log2_FC     std.error    t.value        p.value        adj.p.value
-# 1         -0.01834494    0.9955855    -0.01842629    0.98588122     0.9858812
-# 10        0.23978701     1.5852087    0.15126526     0.88595481     0.9858812
-# 11        0.26317732     0.7672295    0.34302292     0.74312806     0.9858812
-# 12        1.67862741     0.8456856    1.98493071     0.08457899     0.6766319
-# 13        -0.50968160    0.7088587    -0.71901720    0.49241408     0.9848282
-# 2         -0.80152473    2.7565471    -0.29077128    0.78020948     0.9858812
-# 3         -1.51092548    1.9530229    -0.77363431    0.46434111     0.9848282
-# 9         0.70537507     0.6113218    1.15385231     0.29354859     0.9848282
-
+# gene_id   DE_log2_FC    std.error   t.value       p.value      adj.p.value
+# --------------------------------------------------------------------------
+# 1         0.01834494    1.0125234   0.01811804    0.98638755   0.9863876
+# 10        -0.23978701   1.7979082   -0.13337000   0.90310258   0.9863876
+# 11        -0.26317732   0.7740472   -0.34000163   0.75077441   0.9863876
+# 12        -1.67862739   0.7617495   -2.20364750   0.07373703   0.5898962
+# 13        0.50968160    0.5382417   0.94693824    0.38000997   0.9863876
+# 2         0.80152473    3.2113368   0.24959224    0.81384456   0.9863876
+# 3         1.51092548    2.2309546   0.67725515    0.52830288   0.9863876
+# 9         -0.70537507   0.3981304   -1.77171878   0.15470895   0.6188358
 }

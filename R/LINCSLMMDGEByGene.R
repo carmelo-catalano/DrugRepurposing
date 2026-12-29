@@ -16,7 +16,7 @@ LINCSLMMDGEByGene <- R6Class(
       }else {
         gene_id_prn <- paste0(" ", gene_id)
       }
-      dgrpLogger$log(sprintf("start differential gene expression computation for gene: %s", gene_id_prn))
+      dgrpLogger$log(sprintf("start differential gene expression computation for gene:%s", gene_id_prn))
       startTime <- Sys.time()
       differentialExpression <- private$lmm$compute(rna_data_metadata)
       differentialExpression <- private$lmmToDataFrameMapper$map(differentialExpression, gene_id, private$fixed_effect, fixed_effect_new_column_name, LINCS_drug_rename_column_name)

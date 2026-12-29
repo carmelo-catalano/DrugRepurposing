@@ -4,11 +4,11 @@
 \description{
 Typically, this filter is used for RNA-Seq data.
 \cr
-Filters out non-significant genes by removing rows where the average expression value is below the specified threshold.
+Filters out non-significant genes by removing rows where the average expression value is less than or equal to the specified threshold.
 \cr
 The filtering formula is:
 \cr
-\code{mean <- rowMeans(gene_expressions)}.
+\code{rowMeans(gene_expressions) > threshold}.
 \cr
 This class is a derived class of \code{GeneFilterAbstract}.
 \cr

@@ -40,7 +40,7 @@ rownames(rna_seq_data) <- c(1, 2, 3, 9, 10, 11, 12, 13) # gene id
 
 # rna_seq_data =
 #      GSM1     GSM2      GSM3     GSM4     GSM5   GSM6   GSM7
-# 2    262      116       111      162      82     92     192
+# 1    262      116       111      162      82     92     192
 # 2    281897   337026    111736   219471   471    9471   2191
 # 3    463      261       193      281      981    201    181
 # 9    12301    3277      862      5990     590    1990   3990
@@ -55,9 +55,11 @@ rna_seq_metadata <- data.frame(
              "Spinal Cord Lumbar", "Spinal Cord Lumbar", "Cerebellum", "Cerebellum"),
   subject_id = c("NEUEL133AK6", "NEUYV496XLP", "NEUZU200WEQ", "NEUEC006FND",
                  "NEUKM699KKH", "NEUJZ255ZC5", "NEUJZ233ZL3"),
-  tissue_status = c("ALS Spectrum MND", "ALS Spectrum MND", "ALS Spectrum MND",
-                    "Non-Neurological Control", "ALS Spectrum MND", "ALS Spectrum MND",
-                    "Non-Neurological Control")
+  # the first level of the factor must be the control state
+  tissue_status = factor(c("ALS Spectrum MND", "ALS Spectrum MND", "ALS Spectrum MND",
+                           "Non-Neurological Control", "ALS Spectrum MND", "ALS Spectrum MND",
+                           "Non-Neurological Control"),
+                         levels = c("Non-Neurological Control", "ALS Spectrum MND"))
 )
 
 # rna_seq_metadata =
@@ -76,14 +78,14 @@ lmmVoomDGELmer <- LMMVoomDGELmer$new()
 lmmVoomDGELmer$compute(rna_seq_data, rna_seq_metadata, formula, filter_by_protein_coding)
 
 # output =
-# gene_id   DE_log2_FC     std.error    t.value
-# 1         -0.01834494    0.8675823    -0.0211449
-# 10        0.23978701     1.8702251    0.1282129
-# 11        0.26317732     0.7740472    0.3400016
-# 12        1.67862377     0.5755517    2.9165473
-# 13        -0.50968160    0.3984828    -1.2790556
-# 2         -0.80152473    2.6630634    -0.3009785
-# 3         -1.51092548    1.7857090    -0.8461208
-# 9         0.70537502     0.3729265    1.8914587
-
+# gene_id   DE_log2_FC    std.error   t.value
+# ----------------------------------------------
+# 1         0.01834494    0.8675823   0.0211449
+# 10        -0.23978701   1.8702251   -0.1282129
+# 11        -0.26317732   0.7740472   -0.3400016
+# 12        -1.67862742   0.5755508   -2.9165584
+# 13        0.50968160    0.3984828   1.2790556
+# 2         0.80152473    2.6630634   0.3009785
+# 3         1.51092548    1.7857090   0.8461208
+# 9         -0.70537507   0.3729265   -1.8914589
 }

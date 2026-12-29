@@ -6,7 +6,7 @@ Derived class of \code{LMMVoomDGEAbstract}.
 \cr
 This class computes the Voom Linear Mixed Model (LMM) differential gene expression (DGE) analysis using the \code{dream} function from the \code{variancePartition} package.
 \cr
-After the \code{dream} computation is completed "Empirical Bayes Statistics for Differential Expression"
+After the \code{dream} computation is completed, "Empirical Bayes Statistics for Differential Expression"
 are applied (\code{variancePartition::eBayes}).
 \cr
 It relies on three collaborators: \code{LMMVoom}, \code{DGEMapper}, and \code{GeneFilterByProteinCoding}.
@@ -38,7 +38,7 @@ rownames(rna_seq_data) <- c(1, 2, 3, 9, 10, 11, 12, 13) # gene id
 
 # rna_seq_data =
 #      GSM1     GSM2      GSM3     GSM4     GSM5   GSM6   GSM7
-# 2    262      116       111      162      82     92     192
+# 1    262      116       111      162      82     92     192
 # 2    281897   337026    111736   219471   471    9471   2191
 # 3    463      261       193      281      981    201    181
 # 9    12301    3277      862      5990     590    1990   3990
@@ -53,9 +53,11 @@ rna_seq_metadata <- data.frame(
              "Spinal Cord Lumbar", "Spinal Cord Lumbar", "Cerebellum", "Cerebellum"),
   subject_id = c("NEUEL133AK6", "NEUYV496XLP", "NEUZU200WEQ", "NEUEC006FND",
                  "NEUKM699KKH", "NEUJZ255ZC5", "NEUJZ233ZL3"),
-  tissue_status = c("ALS Spectrum MND", "ALS Spectrum MND", "ALS Spectrum MND",
-                    "Non-Neurological Control", "ALS Spectrum MND", "ALS Spectrum MND",
-                    "Non-Neurological Control")
+  # the first level of the factor must be the control state
+  tissue_status = factor(c("ALS Spectrum MND", "ALS Spectrum MND", "ALS Spectrum MND",
+                           "Non-Neurological Control", "ALS Spectrum MND", "ALS Spectrum MND",
+                           "Non-Neurological Control"),
+                         levels = c("Non-Neurological Control", "ALS Spectrum MND"))
 )
 
 # rna_seq_metadata =
@@ -70,18 +72,18 @@ rna_seq_metadata <- data.frame(
 
 formula <- ~tissue_status + (1 | tissue)
 filter_by_protein_coding <- FALSE
-lmmVoomDGEDream <- LMMVoomDGEDream$new()
-lmmVoomDGEDream$compute(rna_seq_data, rna_seq_metadata, formula, filter_by_protein_coding)
+lmmVoomDGEDreamWithEBayes <- LMMVoomDGEDreamWithEBayes$new()
+lmmVoomDGEDreamWithEBayes$compute(rna_seq_data, rna_seq_metadata, formula, filter_by_protein_coding)
 
 # output =
-# gene_id   DE_log2_FC     std.error    t.value        p.value        adj.p.value
-# 1         -0.01834494    0.9955855    -0.01842629    0.98588122     0.9858812
-# 10        0.23978701     1.5852087    0.15126526     0.88595481     0.9858812
-# 11        0.26317732     0.7672295    0.34302292     0.74312806     0.9858812
-# 12        1.67862741     0.8456856    1.98493071     0.08457899     0.6766319
-# 13        -0.50968160    0.7088587    -0.71901720    0.49241408     0.9848282
-# 2         -0.80152473    2.7565471    -0.29077128    0.78020948     0.9858812
-# 3         -1.51092548    1.9530229    -0.77363431    0.46434111     0.9848282
-# 9         0.70537507     0.6113218    1.15385231     0.29354859     0.9848282
-
+# gene_id   DE_log2_FC    std.error   t.value       p.value      adj.p.value
+# --------------------------------------------------------------------------
+# 1         0.01834494    0.9955855   0.01842629    0.98588122   0.9858812
+# 10        -0.23978701   1.5852087   -0.15126526   0.88595481   0.9858812
+# 11        -0.26317732   0.7672295   -0.34302292   0.74312806   0.9858812
+# 12        -1.67862739   0.8456856   -1.98493071   0.08457899   0.6766319
+# 13        0.50968160    0.7088587   0.71901720    0.49241408   0.9848282
+# 2         0.80152473    2.7565471   0.29077128    0.78020948   0.9858812
+# 3         1.51092548    1.9530229   0.77363431    0.46434111   0.9848282
+# 9         -0.70537507   0.6113218   -1.15385231   0.29354859   0.9848282
 }

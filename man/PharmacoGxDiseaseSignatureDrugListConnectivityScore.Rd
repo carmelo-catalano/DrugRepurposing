@@ -9,7 +9,7 @@ The computation is based on the \code{PharmacoGx::connectivityScore} function fr
 \usage{
 pharmacoGxDiseaseSignatureDrugListConnectivityScore <- PharmacoGxDiseaseSignatureDrugListConnectivityScore$new()
 pharmacoGxDiseaseSignatureDrugListConnectivityScore$compute(
-  disease_signature, drugs, n_permutations, disease_name, disease_signature_type, drug_perturbation_time
+  disease_signature, drug_signatures, n_permutations, disease_name, disease_signature_type, drug_perturbation_time
 )
 }
 \arguments{
@@ -17,6 +17,7 @@ pharmacoGxDiseaseSignatureDrugListConnectivityScore$compute(
     A table containing the disease \link{Gene-expression-signature}.
     \itemize{
       \item Type: \code{data.frame}.
+      \item Columns: \code{gene_id}, \code{estimate}.
     }
   }
   \item{drug_signatures}{
@@ -64,18 +65,29 @@ pharmacoGxDiseaseSignatureDrugListConnectivityScore$compute(
         \item Default value: \code{NA}.
       }
   }
+  \item{drugSignatureLoader (constructor argument)}{
+    Loader for drug signatures provided in the \code{drug_signatures} argument.
+    \cr
+    This class uses the \code{signature_reference} column of the \code{drug_signatures} table to load the drug signature.
+    \cr
+    The \code{signature_reference} field may contain either the signature itself or a reference to it (e.g., a filename).
+    \itemize{
+      \item Type: class derived from \code{\link{DrugSignatureLoaderAbstract}}.
+      \item Default value: Instance of class \code{\link{DrugSignatureLoaderByFilename}}.
+    }
+  }
 }
 \value{
 A \code{data frame}. Columns: \code{drug}, \code{connectivity_score}, \code{p.value}, \code{adj.p.value}, \code{disease} (optional), \code{disease_signature_type} (optional), \code{drug_perturbation_time} (optional).
 }
 \examples{
 disease_signature <- data.frame(
-  t.value = c(-9.261609, -10.36986, 8.173052, 5.607159, -8.444215, 7.129577),
-  row.names = c(1, 2, 3, 9, 11, 15)
+  gene_id = c(1, 2, 3, 9, 11, 15),
+  estimate = c(-9.261609, -10.36986, 8.173052, 5.607159, -8.444215, 7.129577)
 )
 
 # disease_signature =
-# row_names    t.value
+# gene_id      estimate
 # ----------------------
 # 1            -9.261609
 # 2            -10.36986
@@ -84,13 +96,13 @@ disease_signature <- data.frame(
 # 11           -8.444215
 # 15            7.129577
 
-drugs <- data.frame(
+drug_signatures <- data.frame(
   name = c("A-23187", "A-443644", "AG-490", "AG-494", "AG-957", "AM-404"),
-  filename = c("A-23187", "A-443644", "AG-490", "AG-494", "AG-957", "AM-404")
+  signature_reference = c("A-23187", "A-443644", "AG-490", "AG-494", "AG-957", "AM-404")
 )
 
-# drugs
-# name        filename
+# drug_signatures
+# name        signature_reference
 # --------------------
 # A-23187     A-23187
 # A-443644    A-443644
@@ -106,7 +118,7 @@ drug_perturbation_time <- "6h"
 
 pharmacoGxDiseaseSignatureDrugListConnectivityScore <- PharmacoGxDiseaseSignatureDrugListConnectivityScore$new()
 pharmacoGxDiseaseSignatureDrugListConnectivityScore$compute(
-  disease_signature, drugs, n_permutations, disease_name, disease_signature_type, drug_perturbation_time
+  disease_signature, drug_signatures, n_permutations, disease_name, disease_signature_type, drug_perturbation_time
 )
 # output:
 # drug        connectivity_score   p.value      adj.p.value   disease   disease_signature_type      drug_perturbation_time

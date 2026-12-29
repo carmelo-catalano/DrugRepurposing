@@ -8,7 +8,7 @@ This class is derived from \code{GeneFilterAbstract}.
 }
 \usage{
 noGeneFilter <- NoGeneFilter$new()
-filtered_data <- noGeneFilter$filter(gene_expressions, samples_statuses)
+filtered_data <- noGeneFilter$filter(gene_expressions, sample_statuses)
 }
 \arguments{
   Same as in \code{GeneFilterAbstract}.

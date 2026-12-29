@@ -1,10 +1,10 @@
 ---
-title: "Bin Chen Disease Signature Drug List Connectivity Score Sync Facade"
+title: "Bin Chen Disease Signature Drug List Connectivity Score Parallel Facade"
 output: rmarkdown::html_vignette
 author: "Carmelo Catalano"
 date: "`r format(Sys.Date(), '%m/%d/%Y')`"
 vignette: >
- %\VignetteIndexEntry{Bin Chen Disease Signature Drug List Connectivity Score Sync Facade}
+ %\VignetteIndexEntry{Bin Chen Disease Signature Drug List Connectivity Score Parallel Facade}
  %\VignetteEngine{knitr::rmarkdown}
  %\VignetteEncoding{UTF-8}
 ---
@@ -89,9 +89,9 @@ EasyDrugSignatureLoader <- R6Class(
 
 easyDrugSignatureLoader <- EasyDrugSignatureLoader$new(drugs_rna_data)
 
-binChenDiseaseSignatureDrugListConnectivityScoreSyncFacade <-
-  BinChenDiseaseSignatureDrugListConnectivityScoreSyncFacade$new(easyDrugSignatureLoader)
-binChenDiseaseSignatureDrugListConnectivityScoreSyncFacade$compute(
+binChenDiseaseSignatureDrugListConnectivityScoreParallelFacade <-
+  BinChenDiseaseSignatureDrugListConnectivityScoreParallelFacade$new(easyDrugSignatureLoader)
+binChenDiseaseSignatureDrugListConnectivityScoreParallelFacade$compute(
   disease_signature = disease_signature,
   drug_signatures = drug_signatures,
   n_drug_signatures_genes = 9,
