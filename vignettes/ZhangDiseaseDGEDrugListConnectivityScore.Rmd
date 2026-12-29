@@ -1,0 +1,137 @@
+---
+title: "Zhang Disease DGE Drug List Connectivity Score"
+output: rmarkdown::html_vignette
+author: "Carmelo Catalano"
+date: "`r format(Sys.Date(), '%m/%d/%Y')`"
+vignette: >
+ %\VignetteIndexEntry{Zhang Disease DGE Drug List Connectivity Score}
+ %\VignetteEngine{knitr::rmarkdown}
+ %\VignetteEncoding{UTF-8}
+---
+# Description
+Given a disease DGE and a list of drug DGEs, computes the connectivity score and its p-value for
+every drug of the list.
+
+This class is the entry point of the connection strength chain, the alternative to
+`BinChenDiseaseDGEDrugListConnectivityScore` and to
+`PharmacoGxDiseaseSignatureDrugListConnectivityScore`. It takes the same arguments and returns the
+same columns as the Bin Chen one, so it is a drop-in replacement.
+
+The connection strength method was developed by Zhang S.D. and Gant T.W. in "A simple and robust
+method for connecting small-molecule drugs using gene-expression signatures" (BMC Bioinformatics,
+2008; 9:258). Lin K. et al., in "A comprehensive evaluation of connectivity methods for L1000 data"
+(Briefings in Bioinformatics, 2020; 21(6):2194-2205), report it as the most accurate one on LINCS
+L1000 data, in particular for signatures of 10 to 200 genes.
+
+The drug signature is the reference profile: its genes are ranked by increasing absolute value of
+the estimate, so that the most differentially expressed gene gets the highest rank, and the sign of
+the rank is the direction of the regulation. The disease signature is the query signature: it is
+unordered, so all of its genes have the same weight, `+1` when up-regulated and `-1` when
+down-regulated. The connection strength is the sum of the signed ranks of the disease signature
+genes, each multiplied by its own weight, and it is normalized by the highest connection strength
+that a disease signature of the same size could reach on the same drug signature.
+
+Two differences with respect to the Bin Chen chain are worth noting.
+
+The p-value is two-tailed, so it does not depend on the sign of the connectivity score: it measures
+how strong the connection between the disease and the drug is, and not its direction. A drug that
+reverses the disease and a drug that mimics it with the same strength get the same p-value, and
+their connectivity scores tell them apart. The p-value of the Bin Chen chain is instead the
+proportion of the random connectivity scores lower than the observed one, so it is close to 0 for a
+drug that reverses the disease and close to 1 for a drug that mimics it.
+
+The connectivity score distribution of the null hypothesis depends only on the number of genes of
+the two signatures, and not on the estimates of the drug signatures, so it is computed only once and
+shared by all the drugs of the list. For the same reason it has no parallel implementation: what the
+`parallel_computation` argument makes parallel is the computation of the drugs of the list.
+```{r setup, include=FALSE}
+library(DrugRepurposing)
+options(warn = -1)
+```
+```{r}
+library(DrugRepurposing)
+
+# All the signatures cover the same twelve genes, so that the whole gene set is shared by the
+# disease and by every drug.
+drugs_genes <- c(1, 2, 9, 12, 13, 14, 21, 25, 30, 31, 32, 33)
+
+disease_dge <- data.frame(
+  gene_id = drugs_genes,
+  t.value = c(-9.261609, -10.36986, 8.17305166, 5.60715925, -8.444215, 7.12957687,
+              -1.4257425, -7.456546363, 8.97589585, 3.2533666, 4.32524634, -5.45856889)
+)
+
+drug_signatures <- data.frame(
+  signature_reference = c("A-23187", "A-443644", "AG-490", "AG-494"),
+  name = c("A-23187", "A-443644", "AG-490", "AG-494")
+)
+
+A_23187_drug <- data.frame(
+  gene_id = drugs_genes,
+  estimate = c(1.98564, -1.51579, 0.33099, -0.935718, -3.818529, 1.848352,
+               -4.332752, 3.591474, -0.345235423, 2.1435424, -1.5342524, 0.7345235)
+)
+
+A_443644_drug <- data.frame(
+  gene_id = drugs_genes,
+  estimate = c(-1.55774, -4.4155, 1.21015, 4.8705936, -0.1259465, -2.6003531,
+               -0.3530122, -3.5426363, -3.252352, 0.8453425, 3.2453245, -2.3452345)
+)
+
+AG_490_drug <- data.frame(
+  gene_id = drugs_genes,
+  estimate = c(-1.35143, 0.58724, -1.31592, 0.22267776, -0.45726445, -2.80993289,
+               -0.05550198, 1.76931022, 0.1423542, -3.4524524, 1.2345234, 2.5342345)
+)
+
+AG_494_drug <- data.frame(
+  gene_id = drugs_genes,
+  estimate = c(-3.43357, -0.14896, 0.90733, 3.084164, -2.594041, 4.304979,
+               -4.944015, -2.075178, 1.4523542, -0.6345234, -2.4523452, 3.1234523)
+)
+
+drugs_rna_data <- list()
+drugs_rna_data[["A-23187"]] <- A_23187_drug
+drugs_rna_data[["A-443644"]] <- A_443644_drug
+drugs_rna_data[["AG-490"]] <- AG_490_drug
+drugs_rna_data[["AG-494"]] <- AG_494_drug
+
+EasyDrugSignatureLoader <- R6Class(
+  "EasyDrugSignatureLoader",
+  inherit = DrugSignatureLoaderAbstract,
+  public = list(
+    initialize = function(drugs_rna_data) {
+      private$drugs_rna_data <- drugs_rna_data
+    },
+    load = function(drug_name) {
+      return(private$drugs_rna_data[[drug_name]])
+    }
+  ),
+  private = list(
+    drugs_rna_data = NA
+  )
+)
+
+easyDrugSignatureLoader <- EasyDrugSignatureLoader$new(drugs_rna_data)
+
+# The signatures of the null hypothesis are drawn at random, so the seed is set to make the
+# vignette reproducible.
+set.seed(1)
+
+zhangDiseaseDGEDrugListConnectivityScore <-
+  ZhangDiseaseDGEDrugListConnectivityScore$new(easyDrugSignatureLoader)
+zhangDiseaseDGEDrugListConnectivityScore$compute(
+  disease_dge = disease_dge,
+  drug_signatures = drug_signatures,
+  drugs_genes = drugs_genes,
+  random_distribution_size = 10,  # 10 is a poor value used only to speed up
+                                  # computation; an appropriate value is 10^5
+  disease_name = "IPF",
+  drug_perturbation_time = "6h",
+  signature_mapper_parameter = 6
+)
+```
+The drugs to prioritize as repurposing candidates are those with a negative connectivity score and a
+low p-value: a negative score means that the drug reverses the disease gene expression pattern, and
+a low p-value means that the connection is stronger than the one of a random signature of the same
+size.

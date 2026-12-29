@@ -28,7 +28,7 @@ was used as the starting point for the development of DrugRepurposing.
 
 The core class for drug repurposing, `BinChenCMapScoreByDrugRank`, was extracted from the software accompanying the second article by Bin Chen et al., available at [https://github.com/Bin-Chen-Lab/RGES](https://github.com/Bin-Chen-Lab/RGES).
 
-As an alternative to `BinChenCMapScoreByDrugRank`, it is possible to use `connectivityScore` from `PharmacoGx`.
+As an alternative to `BinChenCMapScoreByDrugRank`, it is possible to use `connectivityScore` from `PharmacoGx`, or the connection strength method of Zhang S.D. and Gant T.W. [5], provided by `ZhangConnectivityScoreByDrugDGE`.
 
 The transcriptome reversion system provided in this package implements the same mathematical model described by Karel K. M. Koudijs et al., but with significantly more efficient computational procedures. Thanks to concurrent programming, optimized algorithms, and the use of the Julia programming language, the new software is up to 70 times faster than the original version developed by Koudijs. However, parallel processing is fully supported only on Unix-like systems.
 
@@ -62,6 +62,8 @@ indicates greater anticorrelation. Drugs with strongly negative scores are prior
 
 ## Connectivity Score Calculation
 The connectivity score algorithm is based on the model proposed by Lamb et al. [3] and refined by Chen et al. [2], the latter being the recommended implementation due to its robustness and specificity.
+
+The package also provides the connection strength method of Zhang S.D. and Gant T.W. [5], which Lin K. et al. [6] report as the most accurate one on LINCS L1000 data, in particular for signatures of 10 to 200 genes. Its p-value is two-tailed, so it measures how strong the connection is and not its direction, while the p-value of the Chen et al. implementation is close to 0 for a drug that reverses the disease and close to 1 for a drug that mimics it.
 
 
 ## Differential Expression Models
@@ -334,6 +336,7 @@ GEORNASeqLMMVoomDrugRepurpose
 ```
 BinChenDiseaseSignatureDrugListConnectivityScoreParallelFacade
 BinChenDiseaseSignatureDrugListConnectivityScoreSyncFacade
+ZhangDiseaseDGEDrugListConnectivityScore
 ```
 
 **Dichotomic differential gene expression**
@@ -374,6 +377,8 @@ LINCSExport
 2.	Chen B. et al. Reversal of cancer gene expression correlates with drug efficacy and reveals therapeutic targets. Nature Communications, 2017; 8:16022.
 3.	Lamb J. et al. The Connectivity Map: using gene-expression signatures to connect small molecules, genes, and disease. Science, 2006; 313(5795):1929–1935.
 4.	Keenan A.B. et al. The Library of Integrated Network-Based Cellular Signatures NIH Program: System-Level Cataloging of Human Cells Response to Perturbations. Cell Systems, 2018; 6.
+5.	Zhang S.D., Gant T.W. A simple and robust method for connecting small-molecule drugs using gene-expression signatures. BMC Bioinformatics, 2008; 9:258.
+6.	Lin K. et al. A comprehensive evaluation of connectivity methods for L1000 data. Briefings in Bioinformatics, 2020; 21(6):2194–2205.
 
 
 #
