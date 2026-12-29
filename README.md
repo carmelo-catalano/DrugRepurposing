@@ -26,7 +26,7 @@ BiocManager::install("DrugRepurposing")
 ```
 
 ### Required packages
-R6, log4r, data.table, R.utils, edgeR, variancePartition, readr, parallel, doParallel, metafor, JuliaCall, lme4, cmapR, PharmacoGx, tibble, testthat.
+R6, log4r, data.table, R.utils, edgeR, variancePartition, readr, doParallel, metafor, JuliaCall, lme4, cmapR, PharmacoGx, tibble, testthat.
 
 
 ### Julia
